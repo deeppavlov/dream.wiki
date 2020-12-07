@@ -95,7 +95,7 @@ If everything works correctly, you'll get the response like this:
 ```
 
 # Current Status
-Deepy is, like all software, under development. However, you can pick any of the **distributions** (as well call them) from `/assistant_dists` directory to use it in your own system. We use one of these configs (currently `/assistant_dists/deepy_ai_adv/`) on our [Demo Web Site](https://demo.deeppavlov.ai/). Here are some of the [features] of the current system. Development is ongoing and we hope you will join the community and help out.
+Deepy is, like all software, under development. However, you can pick any of the [**distributions**](distributions) (as well call them) from `/assistant_dists` directory to use it in your own system. We use one of these configs (currently `/assistant_dists/deepy_ai_adv/`) on our [Demo Web Site](https://demo.deeppavlov.ai/). Here are some of the [features](features) of the current system. Development is ongoing and we hope you will join the community and help out.
 
 # Deepy Documentation
 Nearly all the documentation is in this wiki. This is a collection of pages with information on many topics relating to Deepy. When you are starting out, you should consult it often. Once you become more experienced, you can edit it, updating pages or adding new ones, just like Wikipedia.
