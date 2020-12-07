@@ -7,7 +7,17 @@ Welcome to the Deepy wiki. This is the Deepy user manual and documentation. It i
 * [Reporting Bugs](ReportingBugs)
 
 ## Development Version (Main Branch)
-* [User's Guide](UsersGuide) - Start here if you are new to Deepy
+### Core Components
+* [Agent](Agent)
+* [Built-In Connectors](BuiltInConnectors)
+
+### Customizable Components
+* [Skills](Skills)
+* [Annotators](Annotators)
+* [Skill Selectors](Skill Selectors)
+* [Response Selectors](Response Selectors)
+
+### Resources
 * [Developer's Guide](DevelopersGuide) - How to develop multiskill AI Assistants using Deepy
 
 # Project Information
