@@ -2,7 +2,7 @@
 Distribution is a set of config files (Docker YAML files and pipeline_conf.json used by DeepPavlov Agent) and accompanying components and services that together form a multiskill AI Assistant built using the DeepPavlov Conversational AI Technology Stack. 
 
 # Building Own Distribution
-To build your own distribution, you can add custom components to the "thirdparty" directory in the given folder (/annotators for annotators, /skills for skills/, etc.), add it to the `docker-compose.yml` and `agent/pipeline_conf.json`, testing it, and then submitting it to this repository using a PR.
+To build your own distribution, you can add custom components to the "thirdparty" directory in the given folder (/annotators for annotators, /skills for skills/, etc.), add them to the `docker-compose.yml` and `agent/pipeline_conf.json`, test it, create distribution directory in `/assistant_dists/` subdirectory, move these config files to the just created distribution's subdirectory in `/assistant_dists`, and then submitting it to this repository using a PR.
 
 # Provided Distributions
 * deepy_base - basic Deepy distribution comprising of two skills (simple goal-oriented and chit-chat skills, Emotion Classification and Spell Checking Annotators)
