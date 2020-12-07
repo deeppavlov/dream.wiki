@@ -4,7 +4,7 @@ Welcome to the Deepy wiki. This is the Deepy user manual and documentation. It i
 # Documentation
 * [Wiki Guide](WikiGuide) - How to navigate and contribute to this wiki (TBD)
 * [FAQ](FAQ) - Frequently asked questions about Deepy (TBD)
-* [Reporting Bugs](ReportingBugs) (TBD)
+* [Reporting Bugs](ReportingBugs)
 
 ## Development Version (Main Branch)
 ### Core Components
@@ -23,7 +23,7 @@ Welcome to the Deepy wiki. This is the Deepy user manual and documentation. It i
 # Project Information
 * [What Is Deepy?](https://github.com/deepmipt/assistant-base/wiki/What-Is-Deepy%3F)
 * [Goals](Goals)  (TBD)
-* [Roadmap](Roadmap)  (TBD)
+* [Roadmap](Roadmap)
 * [Distributions](Distributions)  (TBD)
 * [Publications](https://deeppavlov.ai/publications) - Publications @ DeepPavlov.ai
 
