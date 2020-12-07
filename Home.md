@@ -14,8 +14,8 @@ Welcome to the Deepy wiki. This is the Deepy user manual and documentation. It i
 ### Customizable Components
 * [Skills](Skills)
 * [Annotators](Annotators)
-* [Skill Selectors](Skill Selectors)
-* [Response Selectors](Response Selectors)
+* [Skill Selectors](SkillSelectors)
+* [Response Selectors](ResponseSelectors)
 
 ### Resources
 * [Developer's Guide](DevelopersGuide) - How to develop multiskill AI Assistants using Deepy
