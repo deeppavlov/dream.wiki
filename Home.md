@@ -25,11 +25,11 @@ Welcome to the Deepy wiki. This is the Deepy user manual and documentation. It i
 * [Goals](Goals)
 * [Roadmap](Roadmap)
 * [Distributions](Distributions)
-* [Publications](Publications)
+* [Publications](https://deeppavlov.ai/publications) - Publications @ DeepPavlov.ai
 
 # Community
 * [How To Contribute](HowToContribute) - Getting involved with Deepy
 
 # Resources
-* [Website](https://www.deeppavlov.ai/dream)
-* [DeepPalvov Blog](https://www.medium.com/deeppavlov)
+* [Website](https://www.deeppavlov.ai/dream) Dream @ DeepPavlov.ai
+* [DeepPalvov Blog](https://www.medium.com/deeppavlov) @ Medium
