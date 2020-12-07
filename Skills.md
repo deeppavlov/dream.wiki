@@ -1,5 +1,5 @@
 # Overview
-Skills are a key part of the multiskill AI assistants. Deepy provides a set of built-in capabilities, referred to as skills. For example, Deepy’s abilities include talking about Moonbase Sarang and having a chit-chat. In the coming months it will learn how to answer questions (using custom skills), provide weather forecasts, and how to query Wikipedia.
+Skills are a key part of the multiskill AI assistants. Deepy provides a set of built-in capabilities, referred to as skills. For example, Deepy’s abilities include talking about Moonbase and having a chit-chat. In the coming months it will learn how to answer questions (using custom skills), provide weather forecasts, and how to query Wikipedia.
 
 DeepPavlov Dream lets you teach Deepy new skills. Customers can access these new abilities by asking Deepy questions or making requests. You can build skills that provide users with many different types of abilities.
 
