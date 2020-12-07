@@ -12,6 +12,7 @@ Welcome to the Deepy wiki. This is the Deepy user manual and documentation. It i
 * [Connectors](Connectors)
 
 ### Customizable Components
+* [Formatters](Formatters)
 * [Skills](Skills)
 * [Annotators](Annotators)
 * [Skill Selectors](SkillSelectors)
