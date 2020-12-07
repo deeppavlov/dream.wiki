@@ -1,4 +1,4 @@
-# Deepy Weeky
+# Deepy Wiki
 Welcome to the Deepy wiki. This is the Deepy user manual and documentation. It is a wiki (like Wikipedia), which means you can edit it, add new material, and so on. With your help we can make Deepy a very well documented system. Please help.
 
 # Documentation
