@@ -38,7 +38,7 @@ These formatters are optional.
 TBD
 
 # Registering Own Formatter
-To use a formatter you simply should specify its name in the config of your Skill, Annotator, or Response Selector, like this:
+To use a formatter you simply should specify its name in the config of your [Skill](Skill), [Annotator](Annotator), or [Response Selector](ResponseSelector), like this:
 
 ```
 "harvesters_maintenance_skill": {
