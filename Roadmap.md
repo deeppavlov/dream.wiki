@@ -34,5 +34,9 @@ If there are projects not on this list that you would like done, please add them
 TBD
 
 ## Annotators
-* Dialog Acts Classification
+* Dialog Acts & Speech Functions Classification
 * Topic Classification
+
+## Selectors
+* Rule-based Goal-aware Skill Selector
+* Rule-based/NN-based Discourse-Based Goal-aware Response Selector
