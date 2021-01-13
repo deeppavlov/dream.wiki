@@ -18,6 +18,9 @@ These skills can be implemented using rules, using neural networks, or their com
 
 You can use any kind of a framework to build your Goal-Oriented Skills. We provide an (in-development) Go-Bot Framework that enables development of the goal-oriented skills. Take a look at our **Harvesters Maintenance Go-Bot Skill** for details.
 
+## FAQ Skills
+FAQ Skills are focused on supporting Q&A/FAQ style of conversation. AI Assistant's creator supplies a curated list of questions and answers, uses DeepPavlov library to train a model on top of that list, and then uses the model as a foundation of the FAQ Skill.
+
 ## Chit-Chat Skills
 Chit-chat skills are focused on supporting a general conversation; it may be completely generic or more domain- or topic-specific.
 
