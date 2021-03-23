@@ -12,6 +12,9 @@ Deepy is available under an Apache 2.0 license, which may be attractive to compa
 # History of Deepy
 Deepy was originally built in October 2020 as a demo of a simple multiskill AI Assistant to be shown at DeepPavlov's talk at NVIDIA GTC Fall 2020 Conference. However, Deepy is based on DeepPavlov Dream AI Assistant Demo, which in turn is an adaptation of the original DREAM Socialbot created by DeepPavlov's student team for Alexa Prize Grand Socialbot Challenge 3 (2019-2020).
 
+# Deepy Architecture
+
+
 # Running Deepy on a PC
 Getting Deepy up and running is quite simple, but it might require having GPU(s) depending on the number of GPU-heavy components you want to use in your solution.
 
