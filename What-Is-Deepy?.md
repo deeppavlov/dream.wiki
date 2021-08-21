@@ -4,11 +4,6 @@ Deepy is a free, open-source Multiskill AI Assistant built using DeepPavlov Conv
 
 Deepy is based on a DeepPavlov Agent, a free, open-source Conversational Orchestrator that runs in Docker container. The rest of the AI Assistant runs as a collection of Docker containers. These containers include annotators, skills, skill and response selectors, as well as a number of supporting services that are used by these containers.
 
-# Source Code and Licensing
-For many companies and individuals two key questions about any piece of software are availability of the source code and the license. Deepy is open source. The entire source code is available for anyone to use and modify as they see fit, for academic, personal, or commercial purposes. In particular, companies may use Deepy in whole or in part in products. Furthermore, it is completely free of charge. Support and consultancy may be available for a fee. Companies should contact us at info@deeppavlov.ai for pricing.
-
-Deepy is available under an Apache 2.0 license, which may be attractive to companies since it does not require them to publish changes they make to the system as the GPL does.
-
 # History of Deepy
 Deepy was originally built in October 2020 as a demo of a simple multiskill AI Assistant to be shown at DeepPavlov's talk at NVIDIA GTC Fall 2020 Conference. However, Deepy is based on DeepPavlov Dream AI Assistant Demo, which in turn is an adaptation of the original DREAM Socialbot created by DeepPavlov's student team for Alexa Prize Grand Socialbot Challenge 3 (2019-2020).
 
