@@ -7,7 +7,7 @@ Dockerfile
 README.md 
 requirements.txt
 server.py
-test.py
+test_server.py
 test.sh
 ```
 
@@ -15,10 +15,10 @@ test.sh
 A directory for small text files
 
 ## FOLDER_FOR_LOCAL_PYTHON_MODULES
-A directory for local python modules e.g. utils.py, model.py and etc
+A directory for local python modules e.g. utils.py, model.py, etc. The name of the folder has to be changed to the appropriate variant.
 
 ## tests
-A directory consists of`*_in.json` and `*_out.json` files for testing.
+A directory consists of `*_in.json` and `*_out.json` files for testing.
 
 ## Dockerfile
 Use .dockerignore if it needs. Use ADD instead of wget/curl except in some cases it is preferred to use the RUN instruction over ADD to download a package using curl or wget, extract it, and then remove the original file in a single step, reducing the number of layers. 
@@ -111,3 +111,63 @@ if __name__ == "__main__":
 
 
 ```
+Below you can see a part of the code. It is used for test creation. You have to uncomment them and comment `responses = handler(request.json)` for the creation of new test pair (*_in.json` and `*_out.json` files).
+```python
+    # import common.test_utils as t_utils; t_utils.save_to_test(request.json,"tests/lets_talk_in.json",indent=4)  # TEST
+    # responses = handler(request.json, RANDOM_SEED)  # TEST
+    # import common.test_utils as t_utils; t_utils.save_to_test(responses,"tests/lets_talk_out.json",indent=4)  # TEST
+```
+You can find a full example in the file `skills/dff_movie_skill/server.py`
+
+
+## test_server.py
+it has to be the same as the example below without changes. If you need a change your file asks us about that.
+
+```python
+import requests
+import os
+
+import common.test_utils as test_utils
+
+
+SERVICE_PORT = int(os.getenv("SERVICE_PORT"))
+RANDOM_SEED = int(os.getenv("RANDOM_SEED", 2718)) # for reproducible testing
+URL = f"http://0.0.0.0:{SERVICE_PORT}/respond"
+
+
+def handler(requested_data, random_seed):
+    hypothesis = requests.post(URL, json={**requested_data, "random_seed": random_seed}).json()
+    return hypothesis
+
+
+def run_test(handler):
+    in_data, out_data = test_utils.get_dataset()
+    for test_name in in_data:
+        hypothesis = handler(in_data[test_name], RANDOM_SEED)
+        print(f"test name: {test_name}")
+        is_equal_flag, msg = test_utils.compare_structs(out_data[test_name], hypothesis)
+        if msg and len(msg.split("`")) == 5:
+            _, ground_truth_text, _, hypothesis_text, _ = msg.split("`")
+            is_equal_flag, ratio = test_utils.compare_text(ground_truth_text, hypothesis_text, 0.80)
+            if not is_equal_flag:
+                msg = f"{msg} ratio = {ratio}"
+        assert is_equal_flag, msg
+        print("Success")
+
+
+if __name__ == "__main__":
+    run_test(handler)
+```
+# test.sh
+```
+#!/bin/bash
+
+python test_server.py
+```
+
+
+## Example
+this service has good code but it is not perfect `skills/dff_movie_skill`.
+
+## Code style
+Just use `black --line-length=120 .` and your code will be nice. [black](https://github.com/psf/black)
