@@ -1,11 +1,11 @@
 # What Is Deepy?
 
-Deepy is a free, open-source Multiskill AI Assistant built using DeepPavlov Conversational AI Stack. It is built on top of DeepPavlov Agent running as container in Docker. It runs on x86_64 machines, and prefers having NVIDIA GPUs on the machine. You can use it to study how multiskill AI assistants can be built, as a base for research projects, or for commercial systems where running open source system on-premises (or in the cloud) is a requirement. 
+Deepy is a free, open-source Multiskill AI Assistant built using DeepPavlov Conversational AI Stack. It is a set of several distributions located within the larger DeepPavlov Dream Platform. It is built on top of DeepPavlov Agent running as container in Docker. It runs on x86_64 machines, and prefers having NVIDIA GPUs on the machine. You can use it to study how multiskill AI assistants can be built, as a base for research projects, or for commercial systems where running open source system on-premises (or in the cloud) is a requirement. 
 
 Deepy is based on a DeepPavlov Agent, a free, open-source Conversational Orchestrator that runs in Docker container. The rest of the AI Assistant runs as a collection of Docker containers. These containers include annotators, skills, skill and response selectors, as well as a number of supporting services that are used by these containers.
 
 # History of Deepy
-Deepy was originally built in October 2020 as a demo of a simple multiskill AI Assistant to be shown at DeepPavlov's talk at NVIDIA GTC Fall 2020 Conference. However, Deepy is based on DeepPavlov Dream AI Assistant Demo, which in turn is an adaptation of the original DREAM Socialbot created by DeepPavlov's student team for Alexa Prize Grand Socialbot Challenge 3 (2019-2020).
+Deepy was originally built in October 2020 as a demo of a simple multiskill AI Assistant to be shown at DeepPavlov's talk at NVIDIA GTC Fall 2020 Conference. However, Deepy is based on the 2020's DeepPavlov Dream AI Assistant Demo, which in turn is an adaptation of the original DREAM Socialbot created by DeepPavlov's student team for Alexa Prize Grand Socialbot Challenge 3 (2019-2020).
 
 # Deepy Architecture
 ![image](https://user-images.githubusercontent.com/5264043/112171565-fc903880-8c04-11eb-9b16-8a4e3f3b1eb1.png)
