@@ -1,5 +1,5 @@
-# Deepy Wiki
-Welcome to the Deepy wiki. This is the Deepy user manual and documentation. It is a wiki (like Wikipedia), which means you can edit it, add new material, and so on. With your help we can make Deepy a very well documented system. Please help.
+# Dream Wiki
+Welcome to the Dream wiki. This is the Dream user manual and documentation. It is a wiki (like Wikipedia), which means you can edit it, add new material, and so on. With your help we can make Dream a very well documented system. Please help.
 
 # Documentation
 * Wiki Guide - How to navigate and contribute to this wiki  (TBD)
@@ -20,7 +20,7 @@ Welcome to the Deepy wiki. This is the Deepy user manual and documentation. It i
 * Postprocessors  (TBD)
 
 ### Resources
-* [Developer's Guide](DevelopersGuide) - How to develop multiskill AI Assistants using Deepy
+* [Developer's Guide](DevelopersGuide) - How to develop multiskill AI Assistants using Dream
 
 # Project Information
 * [What Is Deepy?](https://github.com/deepmipt/assistant-base/wiki/What-Is-Deepy%3F)
@@ -30,7 +30,8 @@ Welcome to the Deepy wiki. This is the Deepy user manual and documentation. It i
 * [Publications](https://deeppavlov.ai/publications) - Publications @ DeepPavlov.ai
 
 # Community
-* How To Contribute - Getting involved with Deepy (TBD)
+* How To Contribute - Getting involved with DeepPavlov Dream (TBD)
+* [Refactoring](Refactoring) - How to refactor DeepPavlov Dream
 
 # Resources
 * [Website](https://www.deeppavlov.ai/dream) Dream @ DeepPavlov.ai
