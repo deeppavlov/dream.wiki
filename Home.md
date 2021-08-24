@@ -23,7 +23,7 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 * [Developer's Guide](DevelopersGuide) - How to develop multiskill AI Assistants using Dream
 
 # Project Information
-* [What Is Deepy?](https://github.com/deepmipt/assistant-base/wiki/What-Is-Deepy%3F)
+* [What Is Dream?](https://github.com/deepmipt/dream/wiki/What-Is-DeepPavlov-Dream%3F)
 * Goals  (TBD)
 * [Roadmap](Roadmap)
 * [Distributions](Distributions)  
