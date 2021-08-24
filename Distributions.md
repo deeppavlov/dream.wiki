@@ -15,7 +15,7 @@ If you want to share your distribution with other Deepy users, create a distribu
 * `deepy_faq` - Special Deepy distribution which features an FAQ-based Skill and a chit-chat Skill. It's currently undergoing PR and is available in the `dists/faq_dist` branch of this repository. 
 
 ## D3PO
-* `tbd` - this is a C3-PO-inspired bot that was created by our MIPT interns of the Spring 2021. It is not yet published to this repository. It will be eventually published into this repository, and it will also be available as one of the distributions like Deepy and Dream.
+* `d3po` - this is a C3-PO-inspired bot that was created by our MIPT interns of the Spring 2021. It is not yet published to this repository. It will be eventually published into this repository, and it will also be available as one of the distributions like Deepy and Dream.
 
 ## Dream
-* `tbd` - this is an experimental public version of our Alexa Prize 4 Dream Socialbot. It is currently available only in the `commonb` branch, and our goal is to eventually transform it into the main (default) branch of this repository. It will also be available as one of the distributions like Deepy and the like.
+* `dream` - this is an experimental public version of our Alexa Prize 4 Dream Socialbot. It is currently available only in the `commonb` branch, and our goal is to eventually transform it into the main (default) branch of this repository. It will also be available as one of the distributions like Deepy and the like.
