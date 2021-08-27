@@ -171,3 +171,7 @@ this service has good code but it is not perfect `skills/dff_movie_skill`.
 
 ## Code style
 Just use `black --line-length=120 .` and your code will be nice. [black](https://github.com/psf/black)
+
+## Links
+- [Refactoring of dff services](Refactoring-of-dff-services)
+- [Refactoring of program-y](Refactoring-of-program-y)
