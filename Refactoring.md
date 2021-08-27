@@ -1,8 +1,18 @@
+## General conceptions
+- drop `useless` directories/files/[SLOC](https://en.wikipedia.org/wiki/Source_lines_of_code)
+- keep standard file structure ([Service directory structure](#service-directory-structure))
+- keep clean SLOC ([a tutor with best practices](https://towardsdatascience.com/python-clean-code-6-best-practices-to-make-your-python-functions-more-readable-7ea4c6171d60)) and use the [auto formatter](#code-style) 
+- document SLOC if they are not obvious
+- document for what purpose SLOC are kept if they are not used in service runtime
+- keep the license of the service (your need to create [NOTICE.md](https://opensource.stackexchange.com/questions/1711/combining-code-written-under-different-licenses-eiffel-forum-license-mit-and-a) if the service has a license )
+- freeze versions in `Dockerfile` and `requirements.txt`
+ 
 ## Service directory structure
 ```
-data/
-FOLDER_FOR_LOCAL_PYTHON_MODULES/
+data/ (OPTIONAL)
+FOLDER_FOR_LOCAL_PYTHON_MODULES/ (OPTIONAL)
 tests/
+NOTICE.md (OPTIONAL)
 Dockerfile 
 README.md 
 requirements.txt
@@ -11,26 +21,29 @@ test_server.py
 test.sh
 ```
 
-## data
-A directory for small text files
+#### data/
+It's an optional directory, be used for small text files
 
-## FOLDER_FOR_LOCAL_PYTHON_MODULES
-A directory for local python modules e.g. utils.py, model.py, etc. The name of the folder has to be changed to the appropriate variant.
+#### FOLDER_FOR_LOCAL_PYTHON_MODULES/
+It's an optional directory, be used for local python modules e.g. utils.py, model.py, etc. The name of the folder has to be changed to the appropriate variant.
 
-## tests
-A directory consists of `*_in.json` and `*_out.json` files for testing.
+#### tests/
+It's a directory, be used for testing files ( `*_in.json` and `*_out.json`).
 
-## Dockerfile
+#### NOTICE.md
+It's an optional file, be used for additional license documentation [NOTICE.md](https://opensource.stackexchange.com/questions/1711/combining-code-written-under-different-licenses-eiffel-forum-license-mit-and-a). Create it if the service has its license.
+
+#### Dockerfile
 Use .dockerignore if it needs. Use ADD instead of wget/curl except in some cases it is preferred to use the RUN instruction over ADD to download a package using curl or wget, extract it, and then remove the original file in a single step, reducing the number of layers. 
 Try to optimize your Dockerfile to speed up the build. Reorder dockerfile directives to reduce the number of unhashed changes for rebuilds 
 
-## README.md 
+#### README.md 
 Describe purposes of service and resource consumptions (RAM for CPU and GPU) and average executed time for both.
 
-## requirements.txt 
+#### requirements.txt 
 minimum required set of required dependencies with versions
 
-# server.py
+#### server.py
 ```python
 #!/usr/bin/env python
 # basic import
@@ -111,7 +124,7 @@ if __name__ == "__main__":
 
 
 ```
-Below you can see a part of the code. It is used for test creation. You have to uncomment them and comment `responses = handler(request.json)` for the creation of new test pair (*_in.json` and `*_out.json` files).
+Below you can see a part of the code. It is used for test creation. You have to uncomment them and comment `responses = handler(request.json)` for the creation of new test pair (`*_in.json` and `*_out.json` files).
 ```python
     # import common.test_utils as t_utils; t_utils.save_to_test(request.json,"tests/lets_talk_in.json",indent=4)  # TEST
     # responses = handler(request.json, RANDOM_SEED)  # TEST
@@ -120,7 +133,7 @@ Below you can see a part of the code. It is used for test creation. You have to 
 You can find a full example in the file `skills/dff_movie_skill/server.py`
 
 
-## test_server.py
+#### test_server.py
 it has to be the same as the example below without changes. If you need a change your file asks us about that.
 
 ```python
@@ -158,7 +171,7 @@ def run_test(handler):
 if __name__ == "__main__":
     run_test(handler)
 ```
-# test.sh
+#### test.sh
 ```
 #!/bin/bash
 
