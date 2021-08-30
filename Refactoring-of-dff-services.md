@@ -13,4 +13,6 @@ docker-compose -f docker-compose.yml -f local.yml ps
 docker-compose -f docker-compose.yml -f local.yml exec dff-template-skill bash test.sh
 # run a dialog with the agent
 docker-compose -f docker-compose.yml -f local.yml exec agent python -m deeppavlov_agent.run
+# logs of dff-template-skill
+docker-compose -f docker-compose.yml -f local.yml logs -f dff-template-skill
 ```
