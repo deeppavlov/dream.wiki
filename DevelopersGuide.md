@@ -14,7 +14,7 @@
 | ---- | ------------ | ----------------------------------------- |
 | lxml | v4.6.3       | This version was tested with lxml v4.6.3. |
 
-## Tools
+## Dev Tools
 1. Download [VS Code](https://code.visualstudio.com/)
 2. Download and install [DF Designer](https://marketplace.visualstudio.com/items?itemName=deeppavlov.vscode-dd-idde) (for editing DFF Skills)
 
