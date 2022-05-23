@@ -18,4 +18,5 @@ If you want to share your distribution with other Deepy users, create a distribu
 * `d3po` - this is a C3-PO-inspired bot that was created by our MIPT interns of the Spring 2021. It is not yet published to this repository. It will be eventually published into this repository, and it will also be available as one of the distributions like Deepy and Dream.
 
 ## Dream
-* `dream` - this is an experimental public version of our Alexa Prize 4 Dream Socialbot. It is currently available only in the `commonb` branch, and our goal is to eventually transform it into the main (default) branch of this repository. It will also be available as one of the distributions like Deepy and the like.
+* `dream` - this is our public version of our Alexa Prize 4 Dream Socialbot. It is now the `main` branch of this repository. It has been customized to work without dependencies on Amazon Alexa Prize-only services
+* `dream_sfc` - this is an extended version of our main **DREAM** distribution enhanced with experimental Speech Function Classifier, Speech Function Predictor, and an example of a DFF-based skill infused with Speech Functions - `dff_book_sfc_skill`.
