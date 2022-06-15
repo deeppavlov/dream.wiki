@@ -8,31 +8,33 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 
 ## Development Version (Main Branch)
 ### Core Components
-* [Agent](Agent)
-* [Connectors](Connectors)
+* [Agent](Agent) orchestrates all components. It passes user input through the given pipeline.
+* [Connectors](Connectors) is a mechanism that allows integrating custom components into the Agent's pipeline.
 
 ### Customizable Components
-* [Formatters](Formatters)
-* [Skills](Skills)
-* [Annotators](Annotators)
-* [Skill Selectors](SkillSelectors)
-* [Response Selectors](ResponseSelectors)
-* Postprocessors  (TBD)
+* [Formatters](Formatters) are the functions that allow converting the input and output API of services into [Agent](https://github.com/deepmipt/dream/wiki/Agent)'s API. These functions are written in Python.
+* [Skills](Skills) are the components providing response candidates (one, zero or several) for the given context.
+* [Annotators](Annotators) are the components fopr Natural Language Understanding (NLU), information extraction, requests for remote APIs.
+* [Skill Selectors](SkillSelectors) are the components that choose a set of skills to be called for the current step to generate response candidates for the given context. Skill selection is used to decrease resource consumption and manage the dialogu development triggering not all the available skills. A pipeline uses one Skill Selector.
+* [Candidate Annotators](Annotators) are the components for Natural Language Understanding (NLU) of response candidates.
+* [Response Selectors](ResponseSelectors) are the components that compose a final system response out of available response candidates based on the dialogue context and candidates annotations. A pipeline uses one Response Selector.
+* [Postprocessors](Annotators) are the components for Natural Language Understanding (NLU) of the final system response. Postprocessors are needed because the final response can be composed from several candidate responses, and therefore, the final response should be annotated again because we do not have a mechanism for merging annotations of the candidates responses.
 
 ### Resources
 * [Developer's Guide](DevelopersGuide) - How to develop multiskill AI Assistants using Dream
 
 # Project Information
 * [What Is Dream?](https://github.com/deepmipt/dream/wiki/What-Is-DeepPavlov-Dream%3F)
-* Goals  (TBD)
+* [Goals](Goals)
 * [Roadmap](Roadmap)
 * [Distributions](Distributions)  
 * [Publications](https://deeppavlov.ai/publications) - Publications @ DeepPavlov.ai
 
 # Community
-* How To Contribute - Getting involved with DeepPavlov Dream (TBD)
+* How To Contribute is available in the [Developer's Guide](DevelopersGuide)
 * [Refactoring](Refactoring) - How to refactor DeepPavlov Dream
 
 # Resources
 * [Website](https://www.deeppavlov.ai/dream) Dream @ DeepPavlov.ai
+* [DEMO with our main English SocialBot](https://dream.deeppavlov.ai) 
 * [DeepPalvov Blog](https://www.medium.com/deeppavlov) @ Medium
