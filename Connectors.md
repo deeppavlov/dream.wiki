@@ -1,11 +1,11 @@
 # Overview
-Connectors are a mechanism that allows integrating custom components into the DeepPavlov [Agent](Agent)'s pipeline. 
+Connectors are a mechanism that allows integrating custom components into the DeepPavlov [Agent](Agent)'s pipeline. The connectors' code is a part of Agent's container.
 
 # Types of Connectors
-Connectors can be integrated into the pipeline as either a Python class or as an HTTP service. While you can freely use any of these, however, we strongly recommend you to implement large components (especially neural-network based) as HTTP services. These connectors are generic; you can use them to connect your custom components into the DeepPavlov [Agent](Agent)'s pipeline.
+Connectors can be integrated into the pipeline as either a Python class or as an HTTP service. While you can freely use any of these, however, we strongly recommend you to implement large components (especially neural-network based) as HTTP services because it is better to keep Agent's container fast, lightweight and errorless. These connectors are generic; you can use them to connect your custom components into the DeepPavlov [Agent](Agent)'s pipeline. 
 
 ## Python-Based
-Python connector generally is a Python class with a method `send`. It can be either a model, neural network or rule-based, or an implementation of some transport protocols.
+Python connector generally is a Python class with a method `send`. It can be either a model, neural network or rule-based, or an implementation of some transport protocols. Python Connectors block the other Agent's operations, so Python Connector as a rule-based Skill Selector is a good choice while a Python Connector as an annotator is not.
 
 ## HTTP-Based
 We have two different connectors for HTTP protocol as a built-in ones. Single sample and batchifying. Of course you can send a batch of samples to your model using single sample connector, but in this case you should form the batch with proper dialog formatter. Batchifying connector will form batch from samples, available at the time, but can’t guarantee actual batch size, only it’s maximum size.
