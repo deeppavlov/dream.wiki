@@ -57,7 +57,19 @@ Russian version of DeepPavlov Dream Socialbot. This is a generative-based social
 [Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/dream_russian)
 
 # Building Own Distribution
-To build your own distribution, you can add custom components to the "thirdparty" directory in the given folder (/annotators for annotators, /skills for skills/, etc.), add them to the `docker-compose.yml` and `agent/pipeline_conf.json`, build it with `docker-compose up --build`
+
+One may want to create their own distribution in two ways: adding new custom components or composing dialogue system from the existing components.
+
+## Adding new custom components
+
+We prepared the video workshop ["How to integrate a new component into a Dream-based multiskill AI Assistant"](https://www.youtube.com/watch?v=KzyTFev-wEs). 
+
+## Composing dialogue system from the existing components
+
+We prepared the video workshop ["How to design multiskill AI assistants with DeepPavlov Dream"](https://www.youtube.com/watch?v=uIbZIA3-bXQ).
+
+Now there is also a special tool for working with DeepPavlov Dream from CLI. Refer to [DeepPavlov Dreamtools](https://github.com/deepmipt/deeppavlov_dreamtools) to create your own distribution from the existing components automatically using CLI.
 
 # Publishing Your Distribution
-If you want to share your distribution with other Deepy users, create a distribution directory in the `/assistant_dists/` subdirectory, move these config files to the just created distribution's subdirectory in the `/assistant_dists`, and then submit it to this repository using a PR.
+
+If you want to share your distribution with other Dream users, create a distribution directory in the `/assistant_dists/` subdirectory, put your config files to the just created distribution's subdirectory in the `/assistant_dists`, and then submit it to this repository using a pull request from your fork repo.
