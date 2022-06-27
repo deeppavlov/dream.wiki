@@ -10,25 +10,29 @@ one is a full-sized Dream chatbot (based on Alexa Prize Challenge version) in En
 Base version of Lunar assistant. 
 Deepy Base contains Spelling Preprocessing annotator,
 template-based Harvesters Maintenance Skill,
-and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. [Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_base)
+and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. 
+[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_base)
 
 ### Deepy Advanced
 Advanced version of Lunar assistant. 
 Deepy Advanced contains Spelling Preprocessing, Sentence Segmentation,
 Entity Linking and Intent Catcher annotators, Harvesters Maintenance GoBot Skill for goal-oriented responses,
-and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. [Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_adv)
+and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. 
+[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_adv)
 
 ### Deepy FAQ
 FAQ version of Lunar assistant. 
 Deepy FAQ contains Spelling Preprocessing annotator, 
 template-based Frequently Asked Questions Skill,
-and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. [Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_faq)
+and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. 
+[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_faq)
 
 ### Deepy GoBot
 Goal-oriented version of Lunar assistant.
 Deepy GoBot Base contains Spelling Preprocessing annotator,
 Harvesters Maintenance GoBot Skill for goal-oriented responses,
-and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. [Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_gobot_base)
+and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. 
+[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_gobot_base)
 
 ### Dream
 Full version of DeepPavlov Dream Socialbot.
@@ -40,7 +44,17 @@ most of them can be obtained for free.
 If you want to use these services in local deployments, add your keys to the environmental variables (e.g., `./.env`).
 This version of Dream Socialbot consumes a lot of resources 
 because of its modular architecture and original goals (participation in Alexa Prize Challenge). 
-We provide a demo of Dream Socialbot on [our website](https://demo.deeppavlov.ai). [Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/dream)
+We provide a demo of Dream Socialbot on [our website](https://demo.deeppavlov.ai). 
+[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/dream)
+
+### Dream
+Mini version of DeepPavlov Dream Socialbot.
+This is a generative-based socialbot that uses [English DialoGPT model](https://huggingface.co/microsoft/DialoGPT-medium) to generate most of the responses. It also contains intent catcher and responder components to cover special user requests.
+[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/dream_mini)
+
+### Dream
+Russian version of DeepPavlov Dream Socialbot. This is a generative-based socialbot that uses [Russian DialoGPT model](https://huggingface.co/Grossmend/rudialogpt3_medium_based_on_gpt2) to generate most of the responses. It also contains intent catcher and responder components to cover special user requests. 
+[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/dream_russian)
 
 # Building Own Distribution
 To build your own distribution, you can add custom components to the "thirdparty" directory in the given folder (/annotators for annotators, /skills for skills/, etc.), add them to the `docker-compose.yml` and `agent/pipeline_conf.json`, build it with `docker-compose up --build`
