@@ -10,28 +10,28 @@ one is a full-sized Dream chatbot (based on Alexa Prize Challenge version) in En
 Base version of Lunar assistant. 
 Deepy Base contains Spelling Preprocessing annotator,
 template-based Harvesters Maintenance Skill,
-and AIML-based open-domain Program-y Skill based on Dialog Flow Framework.
+and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. [Link to the distribution.]()
 
 ### Deepy Advanced
 Advanced version of Lunar assistant. 
 Deepy Advanced contains Spelling Preprocessing, Sentence Segmentation,
 Entity Linking and Intent Catcher annotators, Harvesters Maintenance GoBot Skill for goal-oriented responses,
-and AIML-based open-domain Program-y Skill based on Dialog Flow Framework.
+and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. [Link to the distribution.]()
 
 ### Deepy FAQ
 FAQ version of Lunar assistant. 
 Deepy FAQ contains Spelling Preprocessing annotator, 
 template-based Frequently Asked Questions Skill,
-and AIML-based open-domain Program-y Skill based on Dialog Flow Framework.
+and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. [Link to the distribution.]()
 
 ### Deepy GoBot
 Goal-oriented version of Lunar assistant.
 Deepy GoBot Base contains Spelling Preprocessing annotator,
 Harvesters Maintenance GoBot Skill for goal-oriented responses,
-and AIML-based open-domain Program-y Skill based on Dialog Flow Framework.
+and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. [Link to the distribution.]()
 
 ### D3PO
-* `d3po` - this is a C3-PO-inspired bot that was created by our MIPT interns of the Spring 2021. It is not yet published to this repository. It will be eventually published into this repository, and it will also be available as one of the distributions like Deepy and Dream.
+* `d3po` - this is a C3-PO-inspired bot that was created by our MIPT interns of the Spring 2021. It is not yet published to this repository. It will be eventually published into this repository, and it will also be available as one of the distributions like Deepy and Dream. [Link to the distribution.]()
 
 ### Dream
 Full version of DeepPavlov Dream Socialbot.
@@ -43,7 +43,7 @@ most of them can be obtained for free.
 If you want to use these services in local deployments, add your keys to the environmental variables (e.g., `./.env`).
 This version of Dream Socialbot consumes a lot of resources 
 because of its modular architecture and original goals (participation in Alexa Prize Challenge). 
-We provide a demo of Dream Socialbot on [our website](https://demo.deeppavlov.ai).
+We provide a demo of Dream Socialbot on [our website](https://demo.deeppavlov.ai). [Link to the distribution.]()
 
 # Building Own Distribution
 To build your own distribution, you can add custom components to the "thirdparty" directory in the given folder (/annotators for annotators, /skills for skills/, etc.), add them to the `docker-compose.yml` and `agent/pipeline_conf.json`, build it with `docker-compose up --build`
