@@ -2,6 +2,7 @@
 Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual and documentation. It is a wiki (like Wikipedia), which means you can edit it, add new material, and so on. With your help we can make DeepPavlov Dream a very well documented system. Please help.
 
 # Documentation
+* [Distributions](Distributions) contains links and information about all available distributions of the Dream socialbot
 * Wiki Guide - How to navigate and contribute to this wiki  (TBD)
 * FAQ - Frequently asked questions about DeepPavlov Dream (TBD)
 * [Reporting Bugs](https://github.com/deepmipt/dream/issues)
