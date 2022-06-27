@@ -3,7 +3,7 @@ Skills are a key part of the multiskill AI assistants. DeepPavlov Dream provides
 
 DeepPavlov Dream lets you teach your AI assistant new skills. Customers can access these new abilities by asking your AI assistant questions or making requests. You can build skills that provide users with many different types of abilities.
 
-# Available English Skills nd Services
+# Available English Skills and Services
 
 ## Services
 | Name                      | Requirements            | Description                                                                                                                                                                                                        |
