@@ -5,10 +5,10 @@ Description of program-y
 https://github.com/keiffster/program-y/wiki
 
 Class for convenient usage of  program-y
-https://github.com/deepmipt/dream/blob/35bcb6d496ecff09988a4215a926a9d0f2931cab/common/dialogflow_framework/programy/model.py
+https://github.com/deeppavlov/dream/blob/35bcb6d496ecff09988a4215a926a9d0f2931cab/common/dialogflow_framework/programy/model.py
 
 Example of program-y usage
-https://github.com/deepmipt/dream/blob/78546bc09cc6a8a877e8ead25667e61cace57019/skills/dff_template/dialogflows/flows/repeating.py
+https://github.com/deeppavlov/dream/blob/78546bc09cc6a8a877e8ead25667e61cace57019/skills/dff_template/dialogflows/flows/repeating.py
 
 Fastapi doc
 https://fastapi.tiangolo.com
@@ -96,4 +96,4 @@ async def annotation(payload: List[Payload]):
     logger.info(f"speech_function_classifier batch exec time: {total_time:.3f}s")
     return [{"batch": responses}]
 ```
-Look at [the main refactoring page](https://github.com/deepmipt/dream/wiki/Refactoring)
+Look at [the main refactoring page](https://github.com/deeppavlov/dream/wiki/Refactoring)

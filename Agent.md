@@ -8,7 +8,7 @@ DeepPavlov Agent is a free, open-source framework for development of scalable an
 ![](https://thumb.tildacdn.com/tild3164-3762-4439-a131-336437363736/-/resize/750x/-/format/webp/Untitled_Diagram-DP_.jpg)
 
 # Source Code
-* [Source Code](https://github.com/deepmipt/dp-agent) Agent @ GitHub
+* [Source Code](https://github.com/deeppavlov/dp-agent) Agent @ GitHub
 
 # Resources
 * [DeepPavlov Agent](https://www.deeppavlov.ai/agent) Agent @ DeepPavlov.ai

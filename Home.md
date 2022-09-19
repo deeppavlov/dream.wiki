@@ -5,7 +5,7 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 * [Distributions](Distributions) contains links and information about all available distributions of the Dream socialbot
 * Wiki Guide - How to navigate and contribute to this wiki  (TBD)
 * FAQ - Frequently asked questions about DeepPavlov Dream (TBD)
-* [Reporting Bugs](https://github.com/deepmipt/dream/issues)
+* [Reporting Bugs](https://github.com/deeppavlov/dream/issues)
 
 ## Development Version (Main Branch)
 ### Core Technologies
@@ -14,7 +14,7 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 * [Connectors](Connectors) is a mechanism that allows integrating custom components into the Agent's pipeline.
 
 ### Customizable Components
-* [Formatters](Formatters) are the functions that allow converting the input and output API of services into [Agent](https://github.com/deepmipt/dream/wiki/Agent)'s API. These functions are written in Python.
+* [Formatters](Formatters) are the functions that allow converting the input and output API of services into [Agent](https://github.com/deeppavlov/dream/wiki/Agent)'s API. These functions are written in Python.
 * [Skills](Skills) are the components providing response candidates (one, zero or several) for the given context.
 * [Annotators](Annotators) are the components fopr Natural Language Understanding (NLU), information extraction, requests for remote APIs.
 * [Skill Selectors](SkillSelectors) are the components that choose a set of skills to be called for the current step to generate response candidates for the given context. Skill selection is used to decrease resource consumption and manage the dialogu development triggering not all the available skills. A pipeline uses one Skill Selector.
@@ -26,7 +26,7 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 * [Developer's Guide](DevelopersGuide) - How to develop multiskill AI Assistants using Dream
 
 # Project Information
-* [What Is Dream?](https://github.com/deepmipt/dream/wiki/What-Is-DeepPavlov-Dream%3F)
+* [What Is Dream?](https://github.com/deeppavlov/dream/wiki/What-Is-DeepPavlov-Dream%3F)
 * [Goals](Goals)
 * [Roadmap](Roadmap)
 * [Distributions](Distributions)  

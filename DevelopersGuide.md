@@ -31,12 +31,12 @@ We prepared the video workshop ["How to integrate a new component into a Dream-b
 
 We prepared the video workshop ["How to design multiskill AI assistants with DeepPavlov Dream"](https://www.youtube.com/watch?v=uIbZIA3-bXQ).
 
-Now there is also a special tool for working with DeepPavlov Dream from CLI. Refer to [DeepPavlov Dreamtools](https://github.com/deepmipt/deeppavlov_dreamtools) to create your own distribution from the existing components automatically using CLI.
+Now there is also a special tool for working with DeepPavlov Dream from CLI. Refer to [DeepPavlov Dreamtools](https://github.com/deeppavlov/deeppavlov_dreamtools) to create your own distribution from the existing components automatically using CLI.
 
 # Publishing Your Distribution
 
 If you want to share your distribution with other Dream users, create a distribution directory in the `/assistant_dists/` subdirectory, put your config files to the just created distribution's subdirectory in the `/assistant_dists`, and then submit it to this repository using a pull request from your fork repo.
-1. Fork [github.com/deepmipt/dream](https://github.com/deepmipt/dream)
+1. Fork [github.com/deeppavlov/dream](https://github.com/deeppavlov/dream)
 2. Clone it to your PC/Mac
 3. Create your branch from ```main```
 1. Copy existing distribution (for example, ```assistant_dists/dream```) to your own folder in ```assistant_dists/YOUR_DIST_NAME_HERE```

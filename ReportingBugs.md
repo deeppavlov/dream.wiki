@@ -2,7 +2,7 @@
 This page describes the process of reporting a bug.
 
 # How To Report
-If you've found a bug, please open an issue here: [Issues](https://github.com/deepmipt/assistant-base/issues)
+If you've found a bug, please open an issue here: [Issues](https://github.com/deeppavlov/assistant-base/issues)
 
 The bugger will have a bigger chance of being solved (faster) if
 

@@ -11,28 +11,28 @@ Base version of Lunar assistant.
 Deepy Base contains Spelling Preprocessing annotator,
 template-based Harvesters Maintenance Skill,
 and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. 
-[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_base)
+[Link to the distribution.](https://github.com/deeppavlov/dream/tree/main/assistant_dists/deepy_base)
 
 ### Deepy Advanced
 Advanced version of Lunar assistant. 
 Deepy Advanced contains Spelling Preprocessing, Sentence Segmentation,
 Entity Linking and Intent Catcher annotators, Harvesters Maintenance GoBot Skill for goal-oriented responses,
 and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. 
-[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_adv)
+[Link to the distribution.](https://github.com/deeppavlov/dream/tree/main/assistant_dists/deepy_adv)
 
 ### Deepy FAQ
 FAQ version of Lunar assistant. 
 Deepy FAQ contains Spelling Preprocessing annotator, 
 template-based Frequently Asked Questions Skill,
 and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. 
-[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_faq)
+[Link to the distribution.](https://github.com/deeppavlov/dream/tree/main/assistant_dists/deepy_faq)
 
 ### Deepy GoBot
 Goal-oriented version of Lunar assistant.
 Deepy GoBot Base contains Spelling Preprocessing annotator,
 Harvesters Maintenance GoBot Skill for goal-oriented responses,
 and AIML-based open-domain Program-y Skill based on Dialog Flow Framework. 
-[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/deepy_gobot_base)
+[Link to the distribution.](https://github.com/deeppavlov/dream/tree/main/assistant_dists/deepy_gobot_base)
 
 ### Dream
 Full version of DeepPavlov Dream Socialbot.
@@ -45,16 +45,16 @@ If you want to use these services in local deployments, add your keys to the env
 This version of Dream Socialbot consumes a lot of resources 
 because of its modular architecture and original goals (participation in Alexa Prize Challenge). 
 We provide a demo of Dream Socialbot on [our website](https://demo.deeppavlov.ai). 
-[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/dream)
+[Link to the distribution.](https://github.com/deeppavlov/dream/tree/main/assistant_dists/dream)
 
 ### Dream Mini
 Mini version of DeepPavlov Dream Socialbot.
 This is a generative-based socialbot that uses [English DialoGPT model](https://huggingface.co/microsoft/DialoGPT-medium) to generate most of the responses. It also contains intent catcher and responder components to cover special user requests.
-[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/dream_mini)
+[Link to the distribution.](https://github.com/deeppavlov/dream/tree/main/assistant_dists/dream_mini)
 
 ### Dream Russian
 Russian version of DeepPavlov Dream Socialbot. This is a generative-based socialbot that uses [Russian DialoGPT model](https://huggingface.co/Grossmend/rudialogpt3_medium_based_on_gpt2) to generate most of the responses. It also contains intent catcher and responder components to cover special user requests. 
-[Link to the distribution.](https://github.com/deepmipt/dream/tree/main/assistant_dists/dream_russian)
+[Link to the distribution.](https://github.com/deeppavlov/dream/tree/main/assistant_dists/dream_russian)
 
 # Building Own Distribution
 
@@ -68,7 +68,7 @@ We prepared the video workshop ["How to integrate a new component into a Dream-b
 
 We prepared the video workshop ["How to design multiskill AI assistants with DeepPavlov Dream"](https://www.youtube.com/watch?v=uIbZIA3-bXQ).
 
-Now there is also a special tool for working with DeepPavlov Dream from CLI. Refer to [DeepPavlov Dreamtools](https://github.com/deepmipt/deeppavlov_dreamtools) to create your own distribution from the existing components automatically using CLI.
+Now there is also a special tool for working with DeepPavlov Dream from CLI. Refer to [DeepPavlov Dreamtools](https://github.com/deeppavlov/deeppavlov_dreamtools) to create your own distribution from the existing components automatically using CLI.
 
 # Publishing Your Distribution
 

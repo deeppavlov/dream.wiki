@@ -6,7 +6,7 @@
 
 Русский дистрибутив включает 10 аннотаторов реплики пользователя.
 
-- **Spelling Preprocessing** использует готовую [модель исправления опечаток на основе расстояния Левенштейна](https://github.com/deepmipt/DeepPavlov/blob/master/deeppavlov/configs/spelling_correction/levenshtein_corrector_ru.json) из библиотеки DeepPavlov. 
+- **Spelling Preprocessing** использует готовую [модель исправления опечаток на основе расстояния Левенштейна](https://github.com/deeppavlov/DeepPavlov/blob/master/deeppavlov/configs/spelling_correction/levenshtein_corrector_ru.json) из библиотеки DeepPavlov. 
 
 - Аннотатор **Sentence-Segmentation** восстанавливает пунктуацию в тексте, однако не учитывает запятые и расставляет только точки и вопросительные знаки. Модель на основе ruBERT обучена на приведенных к нижнему регистру данных датасета Russian Open Subtitles аналогично обучению NER (Named Entity Recognition) моделей. На 30 тысячах тестовых примеров модель достигает значений метрик "ner_f1"=74.1.
 
