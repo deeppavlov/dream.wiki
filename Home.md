@@ -6,6 +6,7 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 * Wiki Guide - How to navigate and contribute to this wiki  (TBD)
 * FAQ - Frequently asked questions about DeepPavlov Dream (TBD)
 * [Reporting Bugs](https://github.com/deeppavlov/dream/issues)
+* [How to Create a Custom DFF Skill](Creating-a-Custom-DFF-Skill)
 
 ## Development Version (Main Branch)
 ### Core Technologies
