@@ -2,6 +2,8 @@
 
 Dialogues are stored in the `mongodb` database. So, to get an access to the dialogues conducted with your chatbot, it would be easier to use special endpoints provided by DeepPavlov Dream.
 
+**Attention!** The dialogues can be downloaded only when the agent is hosted with http NOT via Telegram! If you host agent via Telegram, re-built agent with http and use the method described below.
+
 Consider agent is hosted locally (even if all the components are proxied, agent and mongo are always local) and available on `http://0.0.0.0:4242`. By the way, one can utilize web-interface for chatting with the chatbot `http://0.0.0.0:4242/chat`. Conducted dialogues identifiers are available at the address `http://0.0.0.0:4242/api/dialogs/`:
 
 ```python
