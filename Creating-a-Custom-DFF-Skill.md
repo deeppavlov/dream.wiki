@@ -138,7 +138,7 @@ docker-compose -f docker-compose.yml -f assistant_dists/dream/docker-compose.ove
 
 This command will NOT build all Dream services locally, because they can be accessed via `proxy`, so the only service that will be built locally is your skill. Remember to change dream to another distribution if needed.  When the bot is up, you can talk to it. In a separate terminal tab run:
 ```
-docker-compose exec agent python -m deeppavlov_agent.run -pl assistant_dists/dream/pipeline_conf.json
+docker-compose exec agent python -m deeppavlov_agent.run agent.channel=cmd agent.pipeline_config=assistant_dists/dream/pipeline_conf.json
 ```
 
 Now chat with your skill. Each turn information that bot receives is saved into tests folder in `*_in.json` file, and the information about the bot’s answer is saved in `*_out.json`. These files are overwritten after each turn. It's better to think of several cases you want to test, just name files differently (`test_1_in`, `test_2_in`, etc.)  If your skill works fine, you can stop chatting and comment those [three lines](https://github.com/deeppavlov/dream/blob/main/skills/dff_template_skill/server.py#L85-L87). If something is wrong, you can fix it and then try chatting again. 
