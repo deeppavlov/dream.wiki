@@ -37,6 +37,7 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 
 # Community
 * How To Contribute is available in the [Developer's Guide](DevelopersGuide)
+* [Code style](Codestyle) - How to check and fix code style when contributing (in pull requests)
 * [Refactoring](Refactoring) - How to refactor DeepPavlov Dream
 
 # Resources
