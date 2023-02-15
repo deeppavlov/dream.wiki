@@ -1,13 +1,68 @@
-# Prompt-based Distributions
+# Generative AI Assistant Distributions
 
-Prompt-based generation is becoming more and more popular, as it simplifies development of dialog systems and
-at the same time adds more (possible) control of the generative models. Therefore, we present a prompt-based 
-skills, and distributions as examples of the prompt-based skills integration in a complex modular dialog system.
+Prompt-based control of the generative AI models is becoming more and more popular, as it simplifies development of dialog systems and at the same time adds a lightweight control layer on top of the the generative models. In this How-To we introduce our approach to the development of the Generative AI assistants using DeepPavlov Dream platform.
 
-Please, consider Dream Prompted Distribution as a TEMPLATE for a prompt-based distribution which may contain any number of 
-prompt-based (or prompted) skills each of which is conditioned on a single prompt during the whole conversation.
+# Main Concepts
+## Generative Skills
+Generative Skills are a type of skills of the DeepPavlov Dream platform that encapsulate generative AI models also known as Large Language Models (LLMs). Currently, these skills provide you the means to control the behavior of the generative AI models using prompt engineering. 
 
-**Note!** Each Prompt-based Skill utilizes the **same prompt during the whole dialog**!
+In the future, these skills will be enhanced to incorporate structured representation of the episodic and working memory based on the dialog state and conversation history preserved within DeepPavlov Dream, as well as other means to enable tighter control of LLMs. In addition to that, these skills will incorporate support for calling APIs on behalf of the user. Stay tuned for updates.
+
+## Generative AI Assistant Distributions
+Generative AI Assistant Distributions are a type of AI Assistant distributions in the DeepPavlov Dream platform designed to use generative AI models to provide conversational experiences to the end-users through incorporation of the custom Generative Skills.
+
+## Methods for Controlling Generative AI Models
+In this release, two methods for controlling Generative AI Models are provided: 
+* Each **Generative Skill** is controlled through the prompt unique to it. Prompt is automatically added at each conversation turn, allowing the developer to limit model's behavior to the provided prompt.
+* Multiple **Generative Skills** can be used in the same **Generative AI Assistant**. DeepPavlov Dream Platform automatically calls the most relevant **Generative Skill* based on the similarity of the user's phrase to the given skill's **prompt**.
+* If the user says something irrelevant to either of the known prompts, Generative AI Assistant will provide fallback response using the Dummy Skill. 
+
+# Generative AI Platform Components
+## Annotators
+### Prompt Selector
+DeepPavlov Dream is a multiskill AI Assistant Platform. To facilitate inclusion of multiple **Generative Skills**, the **Prompt Selector** annotator component has been developed. 
+
+The Prompt Selector is a light-weight container utilizing **Sentence Ranker** component 
+(its URL is given in `.env` file as `SENTENCE_RANKER_SERVICE_URL`) to select `N_SENTENCES_TO_RETURN` 
+the most relevant prompts (precisely, it returns ordered list of prompt names) among the given ones. 
+The `,`-joint list of the prompt names to be considered is given as an environmental variable `PROMPTS_TO_CONSIDER`.
+Each considered prompt should be placed in the `dream/common/prompts/' folder as '<prompt_name>.json`.
+
+## Skill Selectors
+### (Generative) Skill Selector
+The updated Skill Selector is designed to support **Generative AI Assistants** by automatically picking the most relevant **Generative Skill** through matching user's phrase with the known prompts.
+
+It uses the aforementioned 'dream/common/prompts/' folder to find the known prompts list, and automatically creates a list of **Generative Skills** by concatenating the name of the `prompt` to the skill's name as follows: 
+
+
+
+
+
+Pay attention that you may specify to the Prompt Selector prompt names even if the corresponding skills are not presented in the distribution, so if you, for example, specify 5 prompt names
+while your distribution contains only 2 prompted skill, and you assign the number of returned most relevant prompts
+(`N_SENTENCES_TO_RETURN`) to 3, you may face a situation when the Prompt Selector will choose all prompts for which
+you do not have skills, so the response on that step will be provided by other skills presented in the distribution 
+(in particular, by Dummy Skill for the current version of Dream Prompted distribution).
+
+## Skills
+### Generative Skill
+
+# Limitations
+In addition to the limitations common for Generative AI models, this release has the following limitations:
+
+* **Same prompt** is used during the entire dialog for each **Generative Skill**;
+* If the conversation significantly deviates from the original prompt for any of the **Generative Skills**, the platform may stop invoking the associated **Generative Skills** and provide fallback responses;
+* The number of the prompts provided to the Prompt Selector should correspond to the number of the **Generative Skills** you have in your **Generative AI Assistant**. If the number of the prompts is bigger then the number of the **Generative Skills**, **Prompt Selector**
+
+
+# Example Generative AI Assistant Distribution: Persona-Specific Generative AI Assistant
+
+
+# Generative AI Assistant Distribution Architecture
+In this release, one **template** distribution called "Dream Persona Prompted Distribution" is provided. It is an example of how a Generative AI Assistant can be designed, and it incorporates two skills: one Generative Skill named "DFF Dream Persona Prompted Skill" and a fallback skill named "Dummy" used when Generative Skill should not give user a response. 
+
+You can use this distribution as a template from which you can build your own Generative AI Assistant Distribution. You can have just one Generative Skill, or you can add several Generative Skills. The DeepPavlov Dream platform has been updated to support running both single and multiple Generative Skills by introducing a new component called **Prompt Selector** and by enhancing the existing **Skill Selector** to automatically picking the most relevant Generative Skills by matching user's utterance with the prompts of the included Generative Skills.
+
 
 ## Dream Prompted Distribution
 
