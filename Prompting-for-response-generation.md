@@ -1,6 +1,4 @@
-# Prompting for response generation: which LLM to choose to build your own chatbot
-
-This article will give you an idea of which generative model to choose for building your own prompt-based chatbot using Dream and DreamBuilder by DeepPavlov. We designed three natural language prompts to make the language model act as a dialog system and obtained results of generation made by 8 causal language models (of different sizes) in response to these prompts.
+This page will give you an idea of which generative model to choose for building your own prompt-based chatbot using Dream and DreamBuilder by DeepPavlov. We designed three natural language prompts to make the language model act as a dialog system and obtained results of generation made by 8 causal language models (of different sizes) in response to these prompts.
 
 ## Causal language models 
 
