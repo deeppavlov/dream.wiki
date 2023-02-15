@@ -1,8 +1,8 @@
 # Prompt-based Distributions
 
-Prompt-based generation is becoming more and more popular, as it simplifies development of dialogue systems and
+Prompt-based generation is becoming more and more popular, as it simplifies development of dialog systems and
 at the same time adds more (possible) control of the generative models. Therefore, we present a prompt-based 
-skills, and distributions as examples of the prompt-based skills integration in a complex modular dialogue system.
+skills, and distributions as examples of the prompt-based skills integration in a complex modular dialog system.
 
 Please, consider Dream Prompted Distribution as a TEMPLATE for a prompt-based distribution which may contain any number of 
 prompt-based (or prompted) skills each of which is conditioned on a single prompt during the whole conversation.
@@ -11,13 +11,13 @@ prompt-based (or prompted) skills each of which is conditioned on a single promp
 
 ## Dream Prompted Distribution
 
-Dream Prompted distribution is an example of the prompt-based dialogue system which contains one prompt-based skill, 
+Dream Prompted distribution is an example of the prompt-based dialog system which contains one prompt-based skill, 
 in particular, prompt is a persona description. 
 
 Dream Prompted distribution contains the following skills:
 * Dummy Skill (`dummy_skill`) is a fallback skill (also it is a part of agent container, so no separate container required)
 * DFF Dream Persona Prompted Skill (`dff_dream_persona_prompted_skill`) is a skill created via DFF (Dialog Flow Framework)
-which generates a response to the current dialogue context taking into account the given prompt, i.g., bot's persona description.
+which generates a response to the current dialog context taking into account the given prompt, i.g., bot's persona description.
 
 ### DFF Dream Persona Prompted Skill
 
@@ -27,7 +27,7 @@ DFF Dream Persona Prompted Skill accepts two main environmental variables:
   * `PROMPT_FILE`  contains a path to a JSON file containing dictionary with prompt, 
   * `GENERATIVE_SERVICE_URL` contains a URL of the generative service to be used.
   The service must utilize the same input-output format as Transformers-LM (`transformers_lm`). 
-  * `N_UTTERANCES_CONTEXT` contains lengths of the considered context in terms of number of dialogue utterances.
+  * `N_UTTERANCES_CONTEXT` contains lengths of the considered context in terms of number of dialog utterances.
 
 **Note!** DFF Dream Persona Prompted Skill utilizes a special universal template `skills/dff_template_prompted_skill`
 which do not require creation of the new skill's directory. For your convenience, creating a new skill, 
