@@ -156,14 +156,7 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
   </p>
 </details>
 
-<style>
-  .collapsible-table {
-    display: block;
-  }
-</style>
-
 <div>
-  <button onclick="toggleTable('table_1')">Show or hide the table</button>
 <table id="table_1" class="collapsible-table" BORDER=1 style="width: 100%">
     <colgroup>
        <col span="1" style="width: 12%;">
@@ -1845,12 +1838,11 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
 </details>
 
 <div>
-  <button onclick="toggleTable('table_2')">Show or hide the table</button>
 <table id="table_2" class="collapsible-table" BORDER=1 style="width: 100%">
     <colgroup>
-       <col span="1" style="width: 10%;">
+       <col span="1" style="width: 12%;">
        <col span="1" style="width: 65%;">
-       <col span="1" style="width: 25%;">
+       <col span="1" style="width: 23%;">
     </colgroup>
 <caption>Generation examples for pizza delivery prompt</caption>
     <tbody>
@@ -3525,12 +3517,11 @@ The third prompt is designed to make an LLM imitate the behavior of a chatbot wi
 
 
 <div>
-  <button onclick="toggleTable('table_3')">Show or hide the table</button>
 <table id="table_3" class="collapsible-table" BORDER=1 style="width: 100%">
     <colgroup>
-       <col span="1" style="width: 10%;">
+       <col span="1" style="width: 12%;">
        <col span="1" style="width: 65%;">
-       <col span="1" style="width: 25%;">
+       <col span="1" style="width: 23%;">
     </colgroup>
 <caption>Generation replies for persona chatbot prompt</caption>
     <tbody>
@@ -5166,9 +5157,3 @@ In general, ChatGPT, GPT-3.5 and BLOOM (176B) are the best in terms of performan
 
 Check out this notebook: https://github.com/NikaSmilga/LLMs_prompts_generation/blob/main/LMs-testing-prompts.ipynb to see how we tested the models.
 
-<script>
-  function toggleTable(id) {
-    let element = document.getElementById(id);
-    element.style.display = element.style.display === 'none' ? 'block' : 'none';
-  }
-</script>
