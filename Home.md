@@ -10,7 +10,7 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 * [How to Get Dialogues from the Database](How-to-Get-dialogues-from-the-Database)
 * [Special Responses to Intents and FAQ](Special-Responses-to-Intents-and-FAQ)
 * [How to Use Separate Components](How-to-Use-Separate-Components)
-* [How to Create Prompt Based Distribution](How-to-Create-Prompt-Based-Distribution)
+* [How to Create Generative AI Assistant Distribution](How-to-Create-Generative-AI-Assistant-Distribution)
 * [Prompting for Response Generation](Prompting-for-Response-Generation)
 * [Proxy Utilization](Proxy)
 
