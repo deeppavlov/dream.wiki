@@ -26,9 +26,9 @@ _Note that the name of the ```prompt``` is used across the entire platform, so i
 ### Generative AI Model Service
 A new component, **Generative AI Model Service**, has been added to the platform, to abstract the method of calling Generative AI Models from the **Generative Skills**. In the current release, you can use any of the models available in the Transformers library.
 
-For each Generative AI Model, you should add a separate entry to the ```docker-compose.override.yml``` file. 
+For each Generative AI Model, you should add a separate entry to the ```docker-compose.override.yml```  and `dev.yml` files. 
 
-_Multiple **Generative Skills** can use the same Generative AI Model, so only add new instances of the **Generative AI Model Service** when your **Generative Skills** need to use new generative AI models. E.g., if the only model your **Generative Skills** use is GPT-J, then you should use one **Generative AI Model Service** for all **Generative Skills**. If you use both GPT-J and BLOOM, then you should create two separate instances of the service, one for GPT-J, and one for BLOOM._
+_Multiple **Generative Skills** can use the same Generative AI Model, so only add new instances of the **Generative AI Model Service** when your **Generative Skills** need to use different generative AI models. E.g., if the only model your **Generative Skills** use is GPT-J, then you should use the same **Generative AI Model Service** for all **Generative Skills**. If you use both GPT-J and BLOOM, then you should create two separate instances of the service, one for GPT-J, and one for BLOOM._
 
 #### Configurable Parameters
 To edit the configuration of each of the **Generative AI Model Services**, change the environmental variables through the ``args`` area of the given **Generative AI Model Service**'s  component in the ```docker-compose.override.yml``` file:
@@ -64,20 +64,20 @@ It uses the aforementioned ```common/prompts/``` folder to find the known prompt
 ### Generative Skill
 **Generative Skill** is a new kind of the Skills in the DeepPavlov Dream Platform. 
 
-In the DeepPavlov Dream platform, there are several layers of abstraction. Folders in the corresponding component folders (``annotators``, ``skills`` etc.) represent individual components. **Docker Compose** files define containers that incorporate files in the aforementioned component folders into the services that are used in the ```pipeline_conf.json``` by DeepPavlov Agent in the specified order to control the asynchronous pipeline. 
+_Note: In the DeepPavlov Dream platform, there are several layers of abstraction. Folders in the corresponding component folders (``annotators``, ``skills`` etc.) represent individual components. **Docker Compose** files define containers that incorporate files in the aforementioned component folders into the services that are used in the ```pipeline_conf.json``` by DeepPavlov Agent in the specified order to control the asynchronous pipeline._
 
 While typically each Skill in the DeepPavlov Dream AI Assistant distributions has its own folder, **Generative Skills** currently differ only by the prompts and the Generative AI models they use to generate responses. Hence, there is currently only one **Generative Skill** known as ``dff_template_prompted_skill`` stored in the ``skills`` directory of the repository.
 
-However, while the code folder is the same, each individual **Generative Skill** has to be defined separately in the ```docker-compose.override.yml``` file (and other **Docker Compose** files of the given **Generative AI Assistant** distribution).
+However, while the code folder is the same, each individual **Generative Skill** has to be defined separately in the ```docker-compose.override.yml``` and `dev.yml` files.
 
 #### Configurable Parameters
 To edit the configuration of the given **Generative Skill**, change the environmental variables through the ``args`` area of the **Generative Skill**'s entry in the ```docker-compose.override.yml``` file.
 
 * ```PROMPT_FILE```: used to specify the name of the prompt file stored in the ```common/prompts/``` folder;
-* ```GENERATIVE_SERVICE_URL```: used to specify the name of the **Generative AI Model** used by the given **Generative Skill**.
+* ```GENERATIVE_SERVICE_URL```: used to specify the name of the **Generative AI Model** used by the given **Generative Skill**;
+*  * `N_UTTERANCES_CONTEXT`: used to specify the length of the dialog context provided to the **Generative AI Model** in addition to the prompt. It is a number of dialog phrases (utterances or user turns).
 
-Thus, to add a new **Generative Skill** to your **Generative AI Assistant** distribution, you do not have to add new folder. Instead, you should use 
-
+Thus, to add a new **Generative Skill** to your **Generative AI Assistant** distribution, you do not have to add new folder. Instead, you should add a new entry to both `docker-compose.override.yml` and `dev.yml` files of your **Generative AI Assistant** distribution.
 
 # Limitations
 In addition to the limitations common for Generative AI models, this release has the following limitations:
@@ -98,56 +98,30 @@ You can use this distribution as a template from which you can build your own Ge
 
 
 ## Dream Prompted Distribution
+**Dream Prompted Generative AI Assistant** distribution is an example of the prompt-based **Generative AI Assistant** dialog system which contains one prompt-based **Generative Skill**. 
 
-Dream Prompted distribution is an example of the prompt-based dialog system which contains one prompt-based skill, 
-in particular, prompt is a persona description. 
-
-Dream Prompted distribution contains the following skills:
-* Dummy Skill (`dummy_skill`) is a fallback skill (also it is a part of agent container, so no separate container required)
-* DFF Dream Persona Prompted Skill (`dff_dream_persona_prompted_skill`) is a skill created via DFF (Dialog Flow Framework)
-which generates a response to the current dialog context taking into account the given prompt, i.g., bot's persona description.
+This distribution contains the following skills:
+* **Fallback Skill** called **Dummy Skill** (`dummy_skill`) is a fallback skill;
+* **Generative Skill** called **DFF Dream Persona Prompted Skill** (`dff_dream_persona_prompted_skill`), a skill created using DeepPavlov DFF (Dialog Flow Framework) which generates a response to the current dialog context taking into account the given prompt, i.g., bot's persona description.
 
 ### DFF Dream Persona Prompted Skill
-
-The **DFF Dream Persona Prompted Skill** is a light-weight container sending requests to the generative service 
-which utilizes a neural network for prompt-based generation.
-DFF Dream Persona Prompted Skill accepts two main environmental variables:
+The **DFF Dream Persona Prompted Skill** is a light-weight container sending requests to the **Generative AI Model Service** which hosts a  neural network to provide prompt-based response generation.
+Per design of the ** Generative Skills**, the **DFF Dream Persona Prompted Skill** accepts two main environmental variables:
   * `PROMPT_FILE`  contains a path to a JSON file containing dictionary with prompt, 
   * `GENERATIVE_SERVICE_URL` contains a URL of the generative service to be used.
-  The service must utilize the same input-output format as Transformers-LM (`transformers_lm`). 
-  * `N_UTTERANCES_CONTEXT` contains lengths of the considered context in terms of number of dialog utterances.
+The service must utilize the same input-output format as Transformers-LM (`transformers_lm`). 
+ * `N_UTTERANCES_CONTEXT` contains lengths of the considered context in terms of number of dialog utterances.
 
 **Note!** DFF Dream Persona Prompted Skill utilizes a special universal template `skills/dff_template_prompted_skill`
 which do not require creation of the new skill's directory. For your convenience, creating a new skill, 
 you should utilize the same template folder but specify another prompt file, service port, and specify another container name.
 
 ### Prompt Selector
-
-The distribution may contain **several Prompt-based skills.** Therefore, the **Prompt Selector** component is presented. 
-The Prompt Selector is also a light-weight container utilizing **Sentence Ranker** component 
-(its URL is given in `.env` file as `SENTENCE_RANKER_SERVICE_URL`) to select `N_SENTENCES_TO_RETURN` 
-the most relevant prompts (precisely, it returns ordered list of prompt names) among the given ones. 
-The `,`-joint list of the prompt names to be considered is given as an environmental variable `PROMPTS_TO_CONSIDER`.
-Each considered prompt should be located as `dream/common/prompts/<prompt_name>.json`.
-
-**Note!** In the Dream Persona Prompted Distribution we give a list of prompts to the Prompt Selector: `dream_persona,pizza` 
-separated with semicolon just for the demonstration of the `PROMPTS_TO_CONSIDER`'s input format. Actually,
-Dream Persona Prompted Distribution contains only one prompted skill which utilizes Dream Persona prompt.
+This sample distribution includes one **Prompt Selector**. 
+**Note!** In this distribution's `docker-compose.override.yml` we specify a list of 2 prompts to the **Prompt Selector**: `dream_persona,pizza`. This is done just for the demonstration of the `PROMPTS_TO_CONSIDER`'s input format. As this distribution contains only one **Generative Skill** which utilizes Dream Persona prompt (`dream_persona`), please remove `,pizza` from the docker-`compose.override.yml` prior to running this distribution. 
 
 ### Skill Selector
-
-You should not do any changes in the Skill Selector, it would call all the skills with the most relevant prompts
-automatically according to the Prompt Selector.  If Prompt Selector annotations are detected in the user utterance, 
-the Skill Selector turns on skills with names `dff_<prompt_name>_prompted_skill` for each prompt_name from
-`N_SENTENCES_TO_RETURN` the most relevant prompts detected by Prompt Selector. 
-Therefore, a prompt name can contain `'_'` but not `'-'`. 
-
-**Note!** Pay attention that you may specify to the Prompt Selector prompt names 
-even if the corresponding skills are not presented in the distribution, so if you, for example, specify 5 prompt names
-while your distribution contains only 2 prompted skill, and you assign the number of returned most relevant prompts
-(`N_SENTENCES_TO_RETURN`) to 3, you may face a situation when the Prompt Selector will choose all prompts for which
-you do not have skills, so the response on that step will be provided by other skills presented in the distribution 
-(in particular, by Dummy Skill for the current version of Dream Prompted distribution).
+You should not do any changes in the Skill Selector, it works automatically.
 
 # How to Create a New Prompted Distribution
 
@@ -209,9 +183,7 @@ If one wants to create a new prompted distribution (distribution containing prom
 6. If one does not want to keep DFF Dream Persona Prompted Skill in their distribution, one should remove all mentions
 of DFF Dream Persona Prompted Skill container from `yml`-configs and `pipeline_conf.json` files.
 
-**Note!** Please, take into account that naming skill utilizing <prompt_name> according to the instruction above
-is very important to provide Skill Selector automatically turn on the prompt-based skills which are returned as 
-`N_SENTENCES_TO_RETURN` the most relevant prompts.
+**Note!** Please, take into account that naming skill utilizing `<prompt_name>` according to the instruction above is very important to provide Skill Selector automatically turn on the prompt-based skills which are returned as `N_SENTENCES_TO_RETURN` the most relevant prompts.
 
 
 
