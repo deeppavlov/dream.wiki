@@ -1,10 +1,12 @@
 
 # Generative AI Assistant Distributions
-Prompt-based control of the generative AI models is becoming more and more popular, as it simplifies development of dialog systems and at the same time adds a lightweight control layer on top of the the generative models. In this How-To we introduce our approach to the development of the Generative AI assistants using DeepPavlov Dream platform with the prompt-based control mechanism.
+Prompt-based control has become increasingly popular in the development of generative AI models, particularly for dialog systems. This approach adds a lightweight control layer on top of the generative model, making it easier to manage and fine-tune the model's responses.
+
+At DeepPavlov, we have developed a new approach to building Generative AI Assistants using the DeepPavlov Dream platform with prompt-based control. In this How-To guide, we will introduce you to our approach and walk you through the steps to develop your own generative AI assistant.
 
 # Main Concepts
 * **Prompts** are used as a lightweight mechanism for controlling the behavior of the Generative AI Model. It is automatically added at the beginning of the input for a given model.
-* **Generative AI Model Service** is a new service component designed to run locally a given Generative AI Model.
+* **Generative AI Model Service** is a new service component designed to run a given Generative AI Model locally.
 * **Generative Skills** are a type of skills of the DeepPavlov Dream platform that encapsulate generative AI models also known as Large Language Models (LLMs). Currently, these skills provide you the means to control the behavior of the generative AI models using prompt engineering. 
 * **Generative AI Assistant Distributions** a type of AI Assistant distributions in the DeepPavlov Dream platform designed to use generative AI models to provide conversational experiences to the end-users through incorporation of the custom Generative Skills.
 
@@ -14,12 +16,12 @@ In this release, two methods for controlling Generative AI Models are provided:
 * Multiple **Generative Skills** can be used in the same **Generative AI Assistant**. DeepPavlov Dream Platform automatically calls the most relevant **Generative Skill** based on the similarity of the user's phrase to the given skill's **prompt**.
 * If the user says something irrelevant to either of the known prompts, Generative AI Assistant will provide a fallback response using the Dummy Skill. 
 
-_Note: In the future releases, these skills will be enhanced to incorporate structured representation of the episodic and working memory based on the dialog state and conversation history preserved within DeepPavlov Dream, as well as other means to enable tighter control of LLMs. In addition to that, these skills will incorporate support for calling APIs on behalf of the user. Stay tuned for updates._
+_Note: In upcoming releases, we plan to enhance our skills by incorporating structured representations of episodic and working memory based on the dialog state and conversation history stored within DeepPavlov Dream. This will enable us to have tighter control of Language Model Models (LLMs). Additionally, we will be adding support for calling APIs on behalf of the user. We're excited to share these updates with you, so be sure to stay tuned for more information._
 
-# Generative AI Platform Components
+# Generative AI Assistant Platform Components
 ## Code
 ### Prompts
-New subfolder, ```prompts```, has been added to the ```common``` folder of the platform. To add new prompts to your **Generative AI Assistant**, add your prompts to it as the json files. 
+New subfolder, ```prompts```, has been added to the ```common``` folder of the platform. To add new prompts to your **Generative AI Assistant**, add your prompts to ```common/prompts/``` as the ```json``` files. 
 
 _Note: The name of the ```prompt``` is used across the entire platform, so it should have only English alphabet characters (not symbols). In case you want to add a space to the prompt, like ```SpaceX Prompt```, use **underscore**, like this: ```spacex_prompt.json```. Avoid using dashes (```-```) in the prompt's name._
 
@@ -31,14 +33,14 @@ For each Generative AI Model, you should add a separate entry to the ```docker-c
 
 _Note: Multiple **Generative Skills** can use the same Generative AI Model, so only add new instances of the **Generative AI Model Service** when your **Generative Skills** need to use different generative AI models. E.g., if the only model your **Generative Skills** use is GPT-J, then you should use the same **Generative AI Model Service** for all **Generative Skills**. If you use both GPT-J and BLOOM, then you should create two separate instances of the service, one for GPT-J, and one for BLOOM._
 
-#### Configurable Parameters
+#### Configurable Parameters:
 To edit the configuration of each of the **Generative AI Model Services**, change the environmental variables through the ``args`` area of the given **Generative AI Model Service**'s  component in the ```docker-compose.override.yml``` file:
 
 * ```PRETRAINED_MODEL_NAME_OR_PATH```: used to specify the name of the pre-trained Large Language Model;
-* ```CONFIG_NAME```: used to specify the name of the config file of the selected pre-trained model in the Transformers library.
+* ```CONFIG_NAME```: used to specify the name of the config file of the selected pre-trained model in the Transformers library. Currently, you can use the pre-defined name ```generative_ai_model_params.json```. You do not have to change the name of the file; however, you can change its values like ```temperature``` and other params if needed.
 
 Here is the list of models you can use: <br>
-| model | PRETRAINED_MODEL_NAME_OR_PATH |
+| Generative AI Model | PRETRAINED_MODEL_NAME_OR_PATH |
 | --- | --- |
 | GPT-J | EleutherAI/gpt-j-6B |
 | GPT-2 | gpt2 |
@@ -52,16 +54,15 @@ Here is the list of models you can use: <br>
 
 _Example:_
 `PRETRAINED_MODEL_NAME_OR_PATH: EleutherAI/gpt-j-6B`
-`CONFIG_NAME: gpt_j_6b.json`
 
 ## Annotators
 ### Prompt Selector
 **Prompt Selector** is designed to support automatic switching between multiple **Generative Skills**. It is a light-weight container that utilizes the **Sentence Ranker** component to automatically match user's phrase with the known prompts.
 
-#### Configurable Parameters
+#### Configurable Parameters:
 To edit the configuration of the **Prompt Selector**, change the environmental variables through the ``args`` area of the ```prompt-selector``` component in the ```docker-compose.override.yml``` file.
 
-* ```N_SENTENCES_TO_RETURN```: used to specify the number of sentences returned by **Prompt Selector**. 
+* ```N_SENTENCES_TO_RETURN```: used to specify the number of sentences returned by **Prompt Selector**. Practically, this number limits the number of sentences returned by the **Sentence Ranker**, and is later used to automatically match **prompts** with the corresponding **Generative Skills**; 
 * ```PROMPTS_TO_CONSIDER```: used to specify the prompts **Prompt Selector** should match user phrase with. You should place names of the ``prompts`` in a comma-delimited fashion, without spaces, like this:
 
 ```PROMPTS_TO_CONSIDER: prompt_name_1,prompt_name_2```
@@ -100,19 +101,17 @@ Thus, to add a new **Generative Skill** to your **Generative AI Assistant** dist
 # Limitations
 In addition to the limitations common for Generative AI models, this release has the following limitations:
 
+* In this release, you will need a machine with the _powerful-enough GPU_ to run **Generative AI Models** like GPT-J locally; In future releases, we plan to introduce a mechanism for using OpenAI models such as GPT-3, which will eliminate the need for a powerful GPU. However, please note that using OpenAI models will require a separate payment to OpenAI; 
 * **Same prompt** is used during the entire dialog for each **Generative Skill**;
 * If the conversation significantly deviates from the original prompt for any of the **Generative Skills**, the platform may stop invoking the associated **Generative Skills** and provide fallback responses;
-* The number of the prompts provided to the Prompt Selector should correspond to the number of the **Generative Skills** you have in your **Generative AI Assistant**. If the number of the prompts is bigger than the number of the available **Generative Skills**, **Skill Selector** will automatically add **Generative Skills** for each of these prompts, even though the corresponding skills are unavailable. This may lead to the system providing fallback responses through its Dummy Skill.
-* Prompt files should be named with lowercase and use underscores (``_``) to avoid breaking the system.
+* When using the **Prompt Selector**, it's important to ensure that the number of prompts provided corresponds to the number of **Generative Skills** in your **Generative AI Assistant**. If you provide more prompts than available **Generative Skills**, the **Skill Selector** will automatically include the names of the **Generative Skills** specific for each prompt, even if the corresponding skills are unavailable. This can cause the system to provide fallback responses using its **Fallback Skill** ("Dummy");
+* To prevent issues with the system, it's important to name prompt files using lowercase letters, avoiding spaces and special symbols, and using underscores `_` instead of hyphens `-`.
 
 
-# Example Generative AI Assistant Distribution: Persona-Specific Generative AI Assistant
+# Examples
+As part of this release, we are providing a **template Generative AI Assistant** distribution called the "Dream Persona Prompted Distribution." This example demonstrates how a **Generative AI Assistant** can be created on top of DeepPavlov Dream platform, featuring two distinct skills: a **Generative Skill** called "DFF Dream Persona Prompted Skill" and a fallback skill called "Dummy," which is used when the Generative Skill cannot provide a response to the user.
 
-
-# Generative AI Assistant Distribution Architecture
-In this release, one **template** distribution called "Dream Persona Prompted Distribution" is provided. It is an example of how a Generative AI Assistant can be designed, and it incorporates two skills: one Generative Skill named "DFF Dream Persona Prompted Skill" and a fallback skill named "Dummy" used when Generative Skill should not give user a response. 
-
-You can use this distribution as a template from which you can build your own Generative AI Assistant Distribution. You can have just one Generative Skill, or you can add several Generative Skills. The DeepPavlov Dream platform has been updated to support running both single and multiple Generative Skills by introducing a new component called **Prompt Selector** and by enhancing the existing **Skill Selector** to automatically picking the most relevant Generative Skills by matching user's utterance with the prompts of the included Generative Skills.
+You can use this distribution as a template from which you can build your own **Generative AI Assistant** Distribution. You can have just one **Generative Skill**, or you can add several **Generative Skills**. The DeepPavlov Dream platform has been updated to automatically support switching between multiple **Generative Skills** by introducing a new component called **Prompt Selector** and by enhancing the existing **Skill Selector** to automatically picking the most relevant **Generative Skills** by matching user's utterance with the prompts of the included **Generative Skills**.
 
 
 ## Dream Prompted Distribution
@@ -141,26 +140,61 @@ This sample distribution includes one **Prompt Selector**.
 ### Skill Selector
 You should not do any changes in the Skill Selector, it works automatically.
 
-### How to run Dream Prompted Distribution
+### How to run Dream Prompted Generative AI Assistant Distribution
 ```
 docker-compose -f docker-compose.yml -f assistant_dists/dream_persona_prompted/docker-compose.override.yml -f assistant_dists/dream_persona_prompted/dev.yml -f assistant_dists/dream_persona_prompted/proxy.yml up --build
 ```
+_Note: In this release, you will need a machine with the _powerful-enough GPU_ to run **Generative AI Models** like GPT-J locally._
 
 ### Let's chat! In a separate terminal tab run:
 ```
 docker-compose exec agent python -m deeppavlov_agent.run agent.channel=cmd agent.pipeline_config=assistant_dists/dream_persona_prompted/pipeline_conf.json
 ```
 
-# How to Create a New Prompted Distribution
+# How to Create a New Generative AI Assistant Distribution
 
-If one wants to create a new prompted distribution (distribution containing prompt-based skill(s)), one should:
+If you want to create a new Generative AI Assistant distribution (distribution containing prompt-based **Generative Skill(s)**), follow these instructions:
 
-1. Copy the `dream/assistant_dists/dream_persona_prompted` directory to `dream/assistant_dists/dream_custom_prompted`
-(the name is an example!).
-2. **For each prompt-based skill, one needs to**:
-   1. create a `dream/common/prompts/<prompt_name>.json` files containing a prompt. 
+## Pre-Requisites
+1. Create _genassistants_ folder in the folder of your choice: `mkdir genassistants`
+2. Move to it: `cd genassistants`
+3. Clone _dreamtools_ to your local machine: `git clone https://github.com/deeppavlov/deeppavlov_dreamtools` 
+4. Move to their folder: `cd deeppavlov_dreamtools`
+5. Install _dreamtools_ using _pip3_: `pip3 install -e .`
+1. Move back to the _genassistants_ folder: `cd ..`
+2. Clone _dream_: `git clone https://github.com/deeppavlov/dream`
+3. Move to its folder: `cd dream`
+4. Check that _dreamtools_ work: `dreamtools`. You should get a message starting with `Usage: dreamtools [OPTIONS] COMMAND [ARGS] ...`.
+
+## Create Your Generative AI Assistant Distribution
+_Note: In this How-To we will create a SpaceX Generative AI Assistant, with the name `spacex_ga_assistant`._
+1.  Use _dreamtools_ to create your own **Generative AI Assistant** distribution by using the template provided above, where _spacex_ga_assistant_ is the name of your new distribution, and _dream_persona_prompted_ is the template distribution's name: `dreamtools new dist spacex_ga_assistant -d dream_persona_prompted -s sentseg -s combined_classification -s convers-evaluation-no-scripts-selector -s badlisted-words -s spelling-preprocessing -s prompt-selector -s sentence-ranker -s transformers-lm-gptj -s dff-dream-persona-prompted-skill --compose-override --compose-dev --compose-proxy`
+
+## Configure Your Custom Prompt(s)
+
+### One Prompt
+1. Create a new prompt and place it in the `common/prompts/<prompt_name>.json`. 
+     _Note: In this How-To we will use an existing prompt `spacex.json`._
+3. In `docker-compose.override.yml` find `prompt-selector`, and in its `args` change `PROMPTS_TO_CONSIDER` value to `spacex`.
+4. In `docker-compose.override.yml` find `prompt-selector`, and in its `args` change `N_SENTENCES_TO_RETURN` to the number of prompted **Generative Skills**, e.g., ```1```, as you have just one such skill.
+
+### Multiple Prompts
+1. Create new prompts for each of your skills and place them in the `common/prompts/` subfolder
+1. In `docker-compose.override.yml` find `prompt-selector`, and in its `args` change `PROMPTS_TO_CONSIDER` value to `spacex,pizza,dream_persona`.
+3. In `docker-compose.override.yml` find `prompt-selector`, and in its `args` change `N_SENTENCES_TO_RETURN` to the number of prompted **Generative Skills**, e.g., ```3```, as you have 3 such skills.
+
+## Create Generative Skill(s)
+1. 
+
+## Configure Your Generative Skill(s)
+For each prompt-based **Generative Skill**, you should have a corresponding **prompt** placed in the `common/prompts/` subfolder, e.g., `tesla.json`. 
+
+For each **Generative Skill**, 
+
+# OLD INSTRUCTIONS
+1. create a `/common/prompts/<prompt_name>.json` file containing a prompt. 
    **Important!** `<prompt_name>` should only contain letters, numbers and underscores (`_`) but no dashes (`-`)!
-   2. in `dream/assistant_dists/dream_custom_prompted/` folder in files `docker-compose.override.yml`, `dev.yml` 
+2. in `dream/assistant_dists/dream_custom_prompted/` folder in files `docker-compose.override.yml`, `dev.yml` 
    copy description of container `dream-persona` and replace strings `dream-persona` with `<prompt-name>` 
    (container names are using dashes) and 
    `dream_persona` with `<prompt_name>` (component names are using underscores). 
@@ -168,7 +202,7 @@ If one wants to create a new prompted distribution (distribution containing prom
    (for example, `spacexfaq` not `spacex_faq`), replace both `dream-persona` and `dream_persona` with your prompt name.
    3. for each new container (a new container for each new DFF skill) change the `SERVICE_PORT` 
    to an unused one.
-3. Choose the generative service to be used. For that one needs to:
+10. Choose the generative service to be used. For that one needs to:
    1. in `dream/assistant_dists/dream_custom_prompted/` folder in files `docker-compose.override.yml`, `dev.yml` 
    replace `transformers-lm-gptj` container description to a new one. 
    In particular, one may replace in `PRETRAINED_MODEL_NAME_OR_PATH` parameter 
@@ -176,7 +210,7 @@ If one wants to create a new prompted distribution (distribution containing prom
    Please change a port (`8130` for `transformers-lm-gptj`) to unused ones. 
    2. in all prompted skills' containers descriptions change `GENERATIVE_SERVICE_URL` to your generative model. 
    Take into account that the service name is constructed as `http://<container-name>:<port>/<endpoint>`. 
-4. For each prompted skill, one needs to create an input state formatter. To do that, one needs to:
+11. For each prompted skill, one needs to create an input state formatter. To do that, one needs to:
    1. in `dream/dp_formatters/state_formatters.py` duplicate function:
    ```python
    def dff_dream_persona_prompted_skill_formatter(dialog):
@@ -186,7 +220,7 @@ If one wants to create a new prompted distribution (distribution containing prom
        )
    ```
    2. replace string  `dream_persona` with `<prompt_name>` (component names are using underscores) in each duplicated function. 
-5. In `dream/assistant_dists/dream_custom_prompted/pipeline_conf.json` for each prompt-based skill, one needs to:
+12. In `dream/assistant_dists/dream_custom_prompted/pipeline_conf.json` for each prompt-based skill, one needs to:
    1. copy description of DFF Dream Persona Prompted Skill:
    ```json
             "dff_dream_persona_prompted_skill": {
@@ -208,7 +242,7 @@ If one wants to create a new prompted distribution (distribution containing prom
    skill name, formatter name
    3. replace port (`8134` in the example) to the assigned one in 
    `dream/assistant_dists/dream_custom_prompted/docker-compose.override.yml`.
-6. If one does not want to keep DFF Dream Persona Prompted Skill in their distribution, one should remove all mentions
+13. If one does not want to keep DFF Dream Persona Prompted Skill in their distribution, one should remove all mentions
 of DFF Dream Persona Prompted Skill container from `yml`-configs and `pipeline_conf.json` files.
 
 **Note!** Please, take into account that naming skill utilizing `<prompt_name>` according to the instruction above is very important to provide Skill Selector automatically turn on the prompt-based skills which are returned as `N_SENTENCES_TO_RETURN` the most relevant prompts.
