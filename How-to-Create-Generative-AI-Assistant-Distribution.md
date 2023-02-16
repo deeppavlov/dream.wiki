@@ -36,6 +36,19 @@ To edit the configuration of each of the **Generative AI Model Services**, chang
 * ```PRETRAINED_MODEL_NAME_OR_PATH```: used to specify the name of the pre-trained Large Language Model;
 * ```CONFIG_NAME```: used to specify the name of the config file of the selected pre-trained model in the Transformers library.
 
+Here is the list of models you can use: <br>
+| model | PRETRAINED_MODEL_NAME_OR_PATH |
+| --- | --- |
+| GPT-J | EleutherAI/gpt-j-6B |
+| GPT-2 | gpt2 |
+| GPT-Neo 2.7B | EleutherAI/gpt-neo-2.7B |
+| OPT 6.7B | facebook/opt-6.7b |
+| BLOOMZ 3B | bigscience/bloomz-3b |
+| BLOOM 3B | bigscience/bloom-3b |
+| OPT 125M | facebook/opt-125m |
+| BLOOM 560M | bigscience/bloom-560m |
+| BLOOM 7B1 | bigscience/bloom-7b1 |
+
 ## Annotators
 ### Prompt Selector
 **Prompt Selector** is designed to support automatic switching between multiple **Generative Skills**. It is a light-weight container that utilizes the **Sentence Ranker** component to automatically match user's phrase with the known prompts.
