@@ -94,6 +94,7 @@ To edit the configuration of the given **Generative Skill**, change the environm
 
 * ```PROMPT_FILE```: used to specify the name of the prompt file stored in the ```common/prompts/``` folder;
 * ```GENERATIVE_SERVICE_URL```: used to specify the name of the **Generative AI Model** used by the given **Generative Skill**;
+* ```GENERATIVE_TIMEOUT```: used to specify the timeout after which the skill will stop expecting the response from the target **Generative AI Model** and gracefully fail;
 *  * `N_UTTERANCES_CONTEXT`: used to specify the length of the dialog context provided to the **Generative AI Model** in addition to the prompt. It is a number of dialog phrases (utterances or user turns).
 
 Thus, to add a new **Generative Skill** to your **Generative AI Assistant** distribution, you do not have to add new folder. Instead, you should add a new entry to both `docker-compose.override.yml` and `dev.yml` files of your **Generative AI Assistant** distribution.
@@ -123,15 +124,16 @@ This distribution contains the following skills:
 
 ### DFF Dream Persona Prompted Skill
 The **DFF Dream Persona Prompted Skill** is a light-weight container sending requests to the **Generative AI Model Service** which hosts a  neural network to provide prompt-based response generation.
-Per design of the ** Generative Skills**, the **DFF Dream Persona Prompted Skill** accepts two main environmental variables:
-  * `PROMPT_FILE`  contains a path to a JSON file containing dictionary with prompt, 
-  * `GENERATIVE_SERVICE_URL` contains a URL of the generative service to be used.
+Per design of the ** Generative Skills**, the **DFF Dream Persona Prompted Skill** accepts these environmental variables:
+  * `SERVICE_PORT` defines the port used by the service; it should be the same as in `dev.yml`;
+  * `SERVICE_NAME` contains the name of the service used by the platform, e.g.: `dff_dream_persona_prompted_skill`;
+  * `PROMPT_FILE`  contains a path to a JSON file containing dictionary with prompt;
+  * `GENERATIVE_SERVICE_URL` contains a URL of the generative service to be used;
+  * `GENERATIVE_TIMEOUT` defines the timeout after reaching which the **Generative Skill** will stop waiting for response from the **Generative AI Model Service** specified in the `GENERATIVE_SERVICE_URL` above, and gradually fail.
 The service must utilize the same input-output format as Transformers-LM (`transformers_lm`). 
  * `N_UTTERANCES_CONTEXT` contains lengths of the considered context in terms of number of dialog utterances.
 
-**Note:** DFF Dream Persona Prompted Skill utilizes a special universal template `skills/dff_template_prompted_skill`
-which do not require creation of the new skill's directory. For your convenience, creating a new skill, 
-you should utilize the same template folder but specify another prompt file, service port, and specify another container name.
+_Note: **DFF Dream Persona Prompted Skill** utilizes a special universal template `skills/dff_template_prompted_skill` which does not require creation of the new skill's directory. For your convenience, creating a new skill, you should utilize the same template folder but specify another prompt file, service port, and specify another container name._
 
 ### Prompt Selector
 This sample distribution includes one **Prompt Selector**. 
@@ -179,49 +181,82 @@ _Note: In this How-To we will create a SpaceX Generative AI Assistant, with the 
 4. In `docker-compose.override.yml` find `prompt-selector`, and in its `args` change `N_SENTENCES_TO_RETURN` to the number of prompted **Generative Skills**, e.g., ```1```, as you have just one such skill.
 
 ### Multiple Prompts
-1. Create new prompts for each of your skills and place them in the `common/prompts/` subfolder
-1. In `docker-compose.override.yml` find `prompt-selector`, and in its `args` change `PROMPTS_TO_CONSIDER` value to `spacex,pizza,dream_persona`.
+1. Create new prompts for each of your skills and place them in the `common/prompts/` subfolder. Name of these `prompts` should be used to name their corresponding **Generative Skills**. It is advised to avoid using hyphens (`-`) or underscores (`_`) to make maintenance of the whole system easier and less error-prone.
+    _Note: In this How-To we will use existing prompt files `spacex.json`, `pizza.json`, and `dream_persona.json`._
+2. In `docker-compose.override.yml` find `prompt-selector`, and in its `args` change `PROMPTS_TO_CONSIDER` value to `spacex,pizza,dream_persona`.
 3. In `docker-compose.override.yml` find `prompt-selector`, and in its `args` change `N_SENTENCES_TO_RETURN` to the number of prompted **Generative Skills**, e.g., ```3```, as you have 3 such skills.
 
 ## Create Generative Skill(s)
-1. 
+### One Generative Skill
+If you want to have just one **Generative Skill**, you can re-use the existing skill, and then change the file with the prompt, and use that to run your solution.
 
-## Configure Your Generative Skill(s)
-For each prompt-based **Generative Skill**, you should have a corresponding **prompt** placed in the `common/prompts/` subfolder, e.g., `tesla.json`. 
+### Multiple Generative Skills
+To add more **Generative Skills**, currently you have to make changes to several configuration files. 
+_Note: In the future releases, we plan to update our dreamtools to make adding new **Generative Skills** easier for you. Stay tuned!_ 
 
-For each **Generative Skill**, 
+Go to your new distribution's subfolder in `assistant_dists`, like this:
+`cd assistant_dists/spacex_ga_assistant` (the one we created above).
 
-# OLD INSTRUCTIONS
-1. create a `/common/prompts/<prompt_name>.json` file containing a prompt. 
-   **Important!** `<prompt_name>` should only contain letters, numbers and underscores (`_`) but no dashes (`-`)!
-2. in `dream/assistant_dists/dream_custom_prompted/` folder in files `docker-compose.override.yml`, `dev.yml` 
-   copy description of container `dream-persona` and replace strings `dream-persona` with `<prompt-name>` 
-   (container names are using dashes) and 
-   `dream_persona` with `<prompt_name>` (component names are using underscores). 
-   If your prompt name is written as a single word 
-   (for example, `spacexfaq` not `spacex_faq`), replace both `dream-persona` and `dream_persona` with your prompt name.
-   3. for each new container (a new container for each new DFF skill) change the `SERVICE_PORT` 
-   to an unused one.
-10. Choose the generative service to be used. For that one needs to:
-   1. in `dream/assistant_dists/dream_custom_prompted/` folder in files `docker-compose.override.yml`, `dev.yml` 
-   replace `transformers-lm-gptj` container description to a new one. 
-   In particular, one may replace in `PRETRAINED_MODEL_NAME_OR_PATH` parameter 
-   a utilized Language Model (LM) `GPT-J` with another one from `Transformers` library. 
-   Please change a port (`8130` for `transformers-lm-gptj`) to unused ones. 
-   2. in all prompted skills' containers descriptions change `GENERATIVE_SERVICE_URL` to your generative model. 
-   Take into account that the service name is constructed as `http://<container-name>:<port>/<endpoint>`. 
-11. For each prompted skill, one needs to create an input state formatter. To do that, one needs to:
-   1. in `dream/dp_formatters/state_formatters.py` duplicate function:
+Then, for each of your new **Generative Skills*, follow these instructions:
+#### dev.yml
+1. Copy & paste these lines to create new **Generative Skills**:
+```yml
+    dff-dream-persona-prompted-skill:
+         volumes:
+         - "./skills/dff_template_prompted_skill:/src"
+         - "./common:/src/common"
+    ports:
+         - 8134:8134
+```
+2. Replace `dff-dream-persona-prompted-skill` with the name of your new **Generative Skills** based on the names of the `prompts` you've created above. Note that **Skill Selector** automatically picks new **Generative Skills** by replacing `<prompt_name>` in the `dff-<prompt_name>-prompted-skill` 
+        _Note: In this How-To we use existing prompt files `spacex.json`, `pizza.json`, and `dream_persona.json`. This means that you need to add just two more blocks describing your **Generative Skills** given that the `dream-persona` skill has been already added to your Distribution at its creation. The names of your new **Generative Skills** should be as following: `dff-spacex-prompted-skill` and `dff-pizza-prompted-skill`._
+4. Replace `SERVICE_NAME`
+
+#### docker-compose.override.yml
+1. Copy & paste these lines to create new **Generative Skills**:
+```yml
+dff-dream-persona-prompted-skill:
+   env_file: [ .env ]
+   build:
+      args:
+         SERVICE_PORT: 8134
+         SERVICE_NAME: dff_dream_persona_prompted_skill
+         PROMPT_FILE: common/prompts/dream_persona.json
+         GENERATIVE_SERVICE_URL: http://transformers-lm-gptj:8130/respond
+         GENERATIVE_TIMEOUT: 8
+         N_UTTERANCES_CONTEXT: 3
+      context: .
+      dockerfile: ./skills/dff_template_prompted_skill/Dockerfile
+   command: gunicorn --workers=1 server:app -b 0.0.0.0:8134 --reload
+   deploy:
+      resources:
+         limits:
+            memory: 128M
+         reservations:
+            memory: 128M
+```
+2. For each of the skills you've defined in the **dev.yml**, replace these `dff-dream-persona-prompted-skill` with the name of your new **Generative Skill**s.
+        _Note: In this How-To we use existing prompt files `spacex.json`, `pizza.json`, and `dream_persona.json`. This means that you need to add just two more blocks describing your **Generative Skills** given that the `dream-persona` skill has been already added to your Distribution at its creation. The names of your new **Generative Skills** should be as following: `dff-spacex-prompted-skill` and `dff-pizza-prompted-skill`._
+3. For each of the skills, change the `SERVICE_NAME` to reflect service's name, so, for example, for `dff-spacex-prompted-skill` you should specify `SERVICE_NAME: dff_spacex_prompted_skill`. 
+   _Note: In `SERVICE_NAME` we use underscores (`_`) while in the container names in the Docker Compose files we use hyphens (`-`). It is imperative to follow this notation. 
+4. For each of the skills, change the `SERVICE_PORT` to reflect service's port specified in the `dev.yml`. 
+5. For each of the skills, specify their respective `PROMPT_FILE` by setting param's value to the relative path to the prompt file, e.g., for `dff-spacex-prompted-skill` set `PROMPT_FILE` to `common/prompts/spacex.json`.
+6. For each of the skills, change the port in the `command` line to reflect service's port specified in the `SERVICE_PORT` value above.
+7. If you use different **Generative AI Model Services**, specify its name in the `GENERATIVE_SERVICE_URL`.
+ 
+ #### dp_formatters/state_formatters.py
+1. For each of the skills, duplicate function:
    ```python
    def dff_dream_persona_prompted_skill_formatter(dialog):
        return utils.dff_formatter(
            dialog, "dff_dream_persona_prompted_skill",
            types_utterances=["human_utterances", "bot_utterances", "utterances"]
        )
-   ```
-   2. replace string  `dream_persona` with `<prompt_name>` (component names are using underscores) in each duplicated function. 
-12. In `dream/assistant_dists/dream_custom_prompted/pipeline_conf.json` for each prompt-based skill, one needs to:
-   1. copy description of DFF Dream Persona Prompted Skill:
+   ``` 
+2. Replace `dream_persona` with the name of that skill in this function (two places), e.g., for `dff_spacex_prompted_skill`, replace `dream_persona` with `spacex`.
+
+#### assistant_dists/dream_custom_prompted/pipeline_conf.json
+1. For each of your **Generative Skills**, copy & paste the section that describes the original **DFF Dream Persona Prompted Skill**:
    ```json
             "dff_dream_persona_prompted_skill": {
                 "connector": {
@@ -237,24 +272,25 @@ For each **Generative Skill**,
                 "state_manager_method": "add_hypothesis"
             },
    ```
-   2. replace strings `dream-persona` with `<prompt-name>` (container names are using dashes) and 
+2. replace strings `dream-persona` with `<prompt-name>` (container names are using hyphens) and 
    `dream_persona` with `<prompt_name>` (component names are using underscores). It will change the container name, 
    skill name, formatter name
-   3. replace port (`8134` in the example) to the assigned one in 
+3. replace port (`8134` in the example) to the assigned one in 
    `dream/assistant_dists/dream_custom_prompted/docker-compose.override.yml`.
-13. If one does not want to keep DFF Dream Persona Prompted Skill in their distribution, one should remove all mentions
+4. If one does not want to keep DFF Dream Persona Prompted Skill in their distribution, one should remove all mentions
 of DFF Dream Persona Prompted Skill container from `yml`-configs and `pipeline_conf.json` files.
 
-**Note!** Please, take into account that naming skill utilizing `<prompt_name>` according to the instruction above is very important to provide Skill Selector automatically turn on the prompt-based skills which are returned as `N_SENTENCES_TO_RETURN` the most relevant prompts.
+_Note: Please, take into account that naming skill utilizing `<prompt_name>` according to the instruction above is very important to provide Skill Selector automatically turn on the prompt-based skills which are returned as `N_SENTENCES_TO_RETURN` the most relevant prompts._
 
-### How to run your custom Prompted Distribution
+### How to run your custom Generative AI Assistant Distribution
+_Note: In this example, we use the `spacex_ga_assistant` name:
 ```
-docker-compose -f docker-compose.yml -f assistant_dists/dream_custom_prompted/docker-compose.override.yml -f assistant_dists/dream_custom_prompted/dev.yml -f assistant_dists/dream_custom_prompted/proxy.yml up --build
+docker-compose -f docker-compose.yml -f assistant_dists/spacex_ga_assistant/docker-compose.override.yml -f assistant_dists/spacex_ga_assistant/dev.yml -f assistant_dists/spacex_ga_assistant/proxy.yml up --build
 ```
 
 ### Let's chat! In a separate terminal tab run:
 ```
-docker-compose exec agent python -m deeppavlov_agent.run agent.channel=cmd agent.pipeline_config=assistant_dists/dream_custom_prompted/pipeline_conf.json
+docker-compose exec agent python -m deeppavlov_agent.run agent.channel=cmd agent.pipeline_config=assistant_dists/spacex_ga_assistant/pipeline_conf.json
 ```
-**Note!** Make sure to replace dream_custom_prompted with the name of your distribution.
+_Note: Make sure to replace `spacex_ga_assistant` with the name of your **Generative AI Assistant** distribution._
 
