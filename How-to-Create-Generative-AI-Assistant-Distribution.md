@@ -2,25 +2,18 @@
 Prompt-based control of the generative AI models is becoming more and more popular, as it simplifies development of dialog systems and at the same time adds a lightweight control layer on top of the the generative models. In this How-To we introduce our approach to the development of the Generative AI assistants using DeepPavlov Dream platform with the prompt-based control mechanism.
 
 # Main Concepts
-## Prompts
-Prompts are used as a lightweight mechanism for controlling the behavior of the Generative AI Model. It is automatically added at the beginning of the input for a given model.
+* **Prompts** are used as a lightweight mechanism for controlling the behavior of the Generative AI Model. It is automatically added at the beginning of the input for a given model.
+* **Generative AI Model Service** is a new service component designed to run locally a given Generative AI Model.
+* **Generative Skills** are a type of skills of the DeepPavlov Dream platform that encapsulate generative AI models also known as Large Language Models (LLMs). Currently, these skills provide you the means to control the behavior of the generative AI models using prompt engineering. 
+* **Generative AI Assistant Distributions** a type of AI Assistant distributions in the DeepPavlov Dream platform designed to use generative AI models to provide conversational experiences to the end-users through incorporation of the custom Generative Skills.
 
-## Generative AI Model Services
-**Generative AI Model Service** is a new service component designed to run locally a given Generative AI Model.
-
-## Generative Skills
-**Generative Skills** are a type of skills of the DeepPavlov Dream platform that encapsulate generative AI models also known as Large Language Models (LLMs). Currently, these skills provide you the means to control the behavior of the generative AI models using prompt engineering. 
-
-In the future releases, these skills will be enhanced to incorporate structured representation of the episodic and working memory based on the dialog state and conversation history preserved within DeepPavlov Dream, as well as other means to enable tighter control of LLMs. In addition to that, these skills will incorporate support for calling APIs on behalf of the user. Stay tuned for updates.
-
-## Generative AI Assistant Distributions
-Generative AI Assistant Distributions are a type of AI Assistant distributions in the DeepPavlov Dream platform designed to use generative AI models to provide conversational experiences to the end-users through incorporation of the custom Generative Skills.
-
-## Methods for Controlling Generative AI Models
+# Methods for Controlling Generative AI Models
 In this release, two methods for controlling Generative AI Models are provided: 
 * Each **Generative Skill** is controlled through the prompt unique to it. Prompt is automatically added at each conversation turn, allowing the developer to limit model's behavior to the provided prompt.
 * Multiple **Generative Skills** can be used in the same **Generative AI Assistant**. DeepPavlov Dream Platform automatically calls the most relevant **Generative Skill* based on the similarity of the user's phrase to the given skill's **prompt**.
 * If the user says something irrelevant to either of the known prompts, Generative AI Assistant will provide a fallback response using the Dummy Skill. 
+
+_In the future releases, these skills will be enhanced to incorporate structured representation of the episodic and working memory based on the dialog state and conversation history preserved within DeepPavlov Dream, as well as other means to enable tighter control of LLMs. In addition to that, these skills will incorporate support for calling APIs on behalf of the user. Stay tuned for updates._
 
 # Generative AI Platform Components
 ## Code
