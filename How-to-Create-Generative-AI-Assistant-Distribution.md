@@ -23,6 +23,20 @@ New subfolder, ```prompts```, has been added to the ```common``` folder of the p
 
 _Note that the name of the ```prompt``` is used across the entire platform, so it should have only English alphabet characters. In case you want to add a space to the prompt, like ```SpaceX Prompt```, use **underscore**, like this: ```spacex_prompt.json```. Avoid using dashes (```-```) in the prompt's name._
 
+## Services
+### Generative AI Model Service
+A new component, **Generative AI Model Service**, has been added to the platform, to abstract the method of calling Generative AI Models from the **Generative Skills**. In the current release, you can use any of the models available in the Transformers library.
+
+For each Generative AI Model, you should add a separate entry to the ```docker-compose.override.yml``` file. 
+
+_Multiple **Generative Skills** can use the same Generative AI Model, so only add new instances of the **Generative AI Model Service** when your **Generative Skills** need to use new generative AI models. E.g., if the only model your **Generative Skills** use is GPT-J, then you should use one **Generative AI Model Service** for all **Generative Skills**. If you use both GPT-J and BLOOM, then you should create two separate instances of the service, one for GPT-J, and one for BLOOM._
+
+#### Configurable Parameters
+To edit the configuration of each of the **Generative AI Model Services**, change the environmental variables through the ``args`` area of the given **Generative AI Model Service**'s  component in the ```docker-compose.override.yml``` file:
+
+* ```PRETRAINED_MODEL_NAME_OR_PATH```: used to specify the name of the pre-trained Large Language Model;
+* ```CONFIG_NAME```: used to specify the name of the config file of the selected pre-trained model in the Transformers library.
+
 ## Annotators
 ### Prompt Selector
 **Prompt Selector** is designed to support automatic switching between multiple **Generative Skills**. It is a light-weight container that utilizes the **Sentence Ranker** component to automatically match user's phrase with the known prompts.
@@ -37,6 +51,7 @@ To edit the configuration of the **Prompt Selector**, change the environmental v
 
 Each considered prompt should be placed in the `dream/common/prompts/' folder as '<prompt_name>.json`.
 
+_Note: Ensure the consistency of your **Generative AI Assistant**: the number of the ```N_SENTENCES_TO_RETURN``` parameter should not exceed both the number of the available prompts and the number of the **Generative Skills**. Failure to ensuring this consistency will lead to the unexpected behavior like **Prompt Selector** suggesting prompts for the **Generative Skills** not included in your **Generative AI Assistant**.
 
 ## Skill Selectors
 ### (Generative) Skill Selector
@@ -46,17 +61,24 @@ It uses the aforementioned ```common/prompts/``` folder to find the known prompt
 
 ``dff_{prompt_name}_prompted_skill`` --> ``dff_spacex_prompted_skill``
 
-
-
-
-Pay attention that you may specify to the Prompt Selector prompt names even if the corresponding skills are not presented in the distribution, so if you, for example, specify 5 prompt names
-while your distribution contains only 2 prompted skill, and you assign the number of returned most relevant prompts
-(`N_SENTENCES_TO_RETURN`) to 3, you may face a situation when the Prompt Selector will choose all prompts for which
-you do not have skills, so the response on that step will be provided by other skills presented in the distribution 
-(in particular, by Dummy Skill for the current version of Dream Prompted distribution).
-
 ## Skills
 ### Generative Skill
+**Generative Skill** is a new kind of the Skills in the DeepPavlov Dream Platform. 
+
+In the DeepPavlov Dream platform, there are several layers of abstraction. Folders in the corresponding component folders (``annotators``, ``skills`` etc.) represent individual components. **Docker Compose** files define containers that incorporate files in the aforementioned component folders into the services that are used in the ```pipeline_conf.json``` by DeepPavlov Agent in the specified order to control the asynchronous pipeline. 
+
+While typically each Skill in the DeepPavlov Dream AI Assistant distributions has its own folder, **Generative Skills** currently differ only by the prompts and the Generative AI models they use to generate responses. Hence, there is currently only one **Generative Skill** known as ``dff_template_prompted_skill`` stored in the ``skills`` directory of the repository.
+
+However, while the code folder is the same, each individual **Generative Skill** has to be defined separately in the ```docker-compose.override.yml``` file (and other **Docker Compose** files of the given **Generative AI Assistant** distribution).
+
+#### Configurable Parameters
+To edit the configuration of the given **Generative Skill**, change the environmental variables through the ``args`` area of the **Generative Skill**'s entry in the ```docker-compose.override.yml``` file.
+
+* ```PROMPT_FILE```: used to specify the name of the prompt file stored in the ```common/prompts/``` folder;
+* ```GENERATIVE_SERVICE_URL```: used to specify the name of the Generative AI Model used by the given **Generative Skill**.
+
+Thus, to add a new **Generative Skill** to your **Generative AI Assistant** distribution, you do not have to add new folder. Instead, you should use 
+
 
 # Limitations
 In addition to the limitations common for Generative AI models, this release has the following limitations:
