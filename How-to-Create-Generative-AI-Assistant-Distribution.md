@@ -15,25 +15,36 @@ Generative AI Assistant Distributions are a type of AI Assistant distributions i
 In this release, two methods for controlling Generative AI Models are provided: 
 * Each **Generative Skill** is controlled through the prompt unique to it. Prompt is automatically added at each conversation turn, allowing the developer to limit model's behavior to the provided prompt.
 * Multiple **Generative Skills** can be used in the same **Generative AI Assistant**. DeepPavlov Dream Platform automatically calls the most relevant **Generative Skill* based on the similarity of the user's phrase to the given skill's **prompt**.
-* If the user says something irrelevant to either of the known prompts, Generative AI Assistant will provide fallback response using the Dummy Skill. 
+* If the user says something irrelevant to either of the known prompts, Generative AI Assistant will provide a fallback response using the Dummy Skill. 
 
 # Generative AI Platform Components
+## Code
+New subfolder, ```prompts```, has been added to the ```common``` folder of the platform. To add new prompts to your **Generative AI Assistant**, add your prompts to it as the json files. 
+
+_Note that the name of the ```prompt``` is used across the entire platform, so it should have only English alphabet characters. In case you want to add a space to the prompt, like ```SpaceX Prompt```, use **underscore**, like this: ```spacex_prompt.json```. Avoid using dashes (```-```) in the prompt's name._
+
 ## Annotators
 ### Prompt Selector
-DeepPavlov Dream is a multiskill AI Assistant Platform. To facilitate inclusion of multiple **Generative Skills**, the **Prompt Selector** annotator component has been developed. 
+**Prompt Selector** is designed to support automatic switching between multiple **Generative Skills**. It is a light-weight container that utilizes the **Sentence Ranker** component to automatically match user's phrase with the known prompts.
 
-The Prompt Selector is a light-weight container utilizing **Sentence Ranker** component 
-(its URL is given in `.env` file as `SENTENCE_RANKER_SERVICE_URL`) to select `N_SENTENCES_TO_RETURN` 
-the most relevant prompts (precisely, it returns ordered list of prompt names) among the given ones. 
-The `,`-joint list of the prompt names to be considered is given as an environmental variable `PROMPTS_TO_CONSIDER`.
+#### Configurable Parameters
+To edit the configuration of the **Prompt Selector**, change the environmental variables through the ``args`` area of the ```prompt-selector``` component in the ```docker-compose.override.yml``` file.
+
+* ```N_SENTENCES_TO_RETURN```: used to specify the number of sentences returned by **Prompt Selector**. 
+* ```PROMPTS_TO_CONSIDER```: used to specify the prompts **Prompt Selector** should match user phrase with. You should place names of the ``prompts`` in a comma-delimited fashion, without spaces, like this:
+
+```PROMPTS_TO_CONSIDER: prompt_name_1,prompt_name_2```
+
 Each considered prompt should be placed in the `dream/common/prompts/' folder as '<prompt_name>.json`.
+
 
 ## Skill Selectors
 ### (Generative) Skill Selector
 The updated Skill Selector is designed to support **Generative AI Assistants** by automatically picking the most relevant **Generative Skill** through matching user's phrase with the known prompts.
 
-It uses the aforementioned 'dream/common/prompts/' folder to find the known prompts list, and automatically creates a list of **Generative Skills** by concatenating the name of the `prompt` to the skill's name as follows: 
+It uses the aforementioned ```common/prompts/``` folder to find the known prompts list, and automatically creates a list of **Generative Skills** by replacing the ```prompt_name``` with the name of the selected ```prompt``` in the skill's name. For example, if there is a SpaceX Generative Skill and its prompt's name is "spacex" then **Skill Selector** will **automatically** replace 'prompt_name' with 'spacex' as follows:
 
+``dff_{prompt_name}_prompted_skill`` --> ``dff_spacex_prompted_skill``
 
 
 
@@ -52,7 +63,8 @@ In addition to the limitations common for Generative AI models, this release has
 
 * **Same prompt** is used during the entire dialog for each **Generative Skill**;
 * If the conversation significantly deviates from the original prompt for any of the **Generative Skills**, the platform may stop invoking the associated **Generative Skills** and provide fallback responses;
-* The number of the prompts provided to the Prompt Selector should correspond to the number of the **Generative Skills** you have in your **Generative AI Assistant**. If the number of the prompts is bigger then the number of the **Generative Skills**, **Prompt Selector**
+* The number of the prompts provided to the Prompt Selector should correspond to the number of the **Generative Skills** you have in your **Generative AI Assistant**. If the number of the prompts is bigger than the number of the available **Generative Skills**, **Skill Selector** will automatically add **Generative Skills** for each of these prompts, even though the corresponding skills are unavailable. This may lead to the system providing fallback responses through its Dummy Skill.
+* Prompt files should be named with lowercase and use underscores (``_``) to avoid breaking the system.
 
 
 # Example Generative AI Assistant Distribution: Persona-Specific Generative AI Assistant
