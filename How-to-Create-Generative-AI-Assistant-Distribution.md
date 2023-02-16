@@ -199,7 +199,6 @@ of DFF Dream Persona Prompted Skill container from `yml`-configs and `pipeline_c
 ```
 docker-compose -f docker-compose.yml -f assistant_dists/dream_custom_prompted/docker-compose.override.yml -f assistant_dists/dream_custom_prompted/dev.yml -f assistant_dists/dream_custom_prompted/proxy.yml up --build
 ```
-**Note!** Make sure to replace dream_custom_prompted with the name of your distribution.
 
 ### Let's chat! In a separate terminal tab run:
 ```
