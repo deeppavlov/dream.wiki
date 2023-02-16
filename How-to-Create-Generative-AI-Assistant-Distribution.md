@@ -123,6 +123,16 @@ This sample distribution includes one **Prompt Selector**.
 ### Skill Selector
 You should not do any changes in the Skill Selector, it works automatically.
 
+### How to run Dream Prompted Distribution
+```
+docker-compose -f docker-compose.yml -f assistant_dists/dream_persona_prompted/docker-compose.override.yml -f assistant_dists/dream_persona_prompted/dev.yml -f assistant_dists/dream_persona_prompted/proxy.yml up --build
+```
+
+### Let's chat!
+```
+docker-compose exec agent python -m deeppavlov_agent.run agent.channel=cmd agent.pipeline_config=assistant_dists/dream_persona_prompted/pipeline_conf.json
+```
+
 # How to Create a New Prompted Distribution
 
 If one wants to create a new prompted distribution (distribution containing prompt-based skill(s)), one should:
@@ -185,5 +195,15 @@ of DFF Dream Persona Prompted Skill container from `yml`-configs and `pipeline_c
 
 **Note!** Please, take into account that naming skill utilizing `<prompt_name>` according to the instruction above is very important to provide Skill Selector automatically turn on the prompt-based skills which are returned as `N_SENTENCES_TO_RETURN` the most relevant prompts.
 
+### How to run your custom Prompted Distribution
+```
+docker-compose -f docker-compose.yml -f assistant_dists/dream_custom_prompted/docker-compose.override.yml -f assistant_dists/dream_custom_prompted/dev.yml -f assistant_dists/dream_custom_prompted/proxy.yml up --build
+```
+**Note!** Make sure to replace dream_custom_prompted with the name of your distribution.
 
+### Let's chat!
+```
+docker-compose exec agent python -m deeppavlov_agent.run agent.channel=cmd agent.pipeline_config=assistant_dists/dream_custom_prompted/pipeline_conf.json
+```
+**Note!** Make sure to replace dream_custom_prompted with the name of your distribution.
 
