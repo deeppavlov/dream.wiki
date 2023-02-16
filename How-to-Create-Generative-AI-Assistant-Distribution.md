@@ -128,7 +128,7 @@ You should not do any changes in the Skill Selector, it works automatically.
 docker-compose -f docker-compose.yml -f assistant_dists/dream_persona_prompted/docker-compose.override.yml -f assistant_dists/dream_persona_prompted/dev.yml -f assistant_dists/dream_persona_prompted/proxy.yml up --build
 ```
 
-### Let's chat!
+### Let's chat! In a separate terminal tab run:
 ```
 docker-compose exec agent python -m deeppavlov_agent.run agent.channel=cmd agent.pipeline_config=assistant_dists/dream_persona_prompted/pipeline_conf.json
 ```
@@ -201,7 +201,7 @@ docker-compose -f docker-compose.yml -f assistant_dists/dream_custom_prompted/do
 ```
 **Note!** Make sure to replace dream_custom_prompted with the name of your distribution.
 
-### Let's chat!
+### Let's chat! In a separate terminal tab run:
 ```
 docker-compose exec agent python -m deeppavlov_agent.run agent.channel=cmd agent.pipeline_config=assistant_dists/dream_custom_prompted/pipeline_conf.json
 ```
