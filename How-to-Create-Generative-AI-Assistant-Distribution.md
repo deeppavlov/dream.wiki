@@ -23,7 +23,7 @@ _Note: In upcoming releases, we plan to enhance our skills by incorporating stru
 ### Prompts
 New subfolder, ```prompts```, has been added to the ```common``` folder of the platform. To add new prompts to your **Generative AI Assistant**, add your prompts to ```common/prompts/``` as the ```json``` files. 
 
-_Note: The name of the ```prompt``` is used across the entire platform, so it should have only English alphabet characters (not symbols). In case you want to add a space to the prompt, like ```SpaceX Prompt```, use **underscore**, like this: ```spacex_prompt.json```. Avoid using dashes (```-```) in the prompt's name._
+_Note: The name of the ```prompt``` is used across the entire platform, so it should have only English alphabet characters (not symbols). In case you want to add a space to the prompt, like ```SpaceX Prompt```, use **underscore**, like this: ```spacex_prompt.json```. Avoid using hyphens (```-```) in the prompt's name._
 
 ## Services
 ### Generative AI Model Service
