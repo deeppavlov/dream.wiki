@@ -10,7 +10,7 @@ Prompt-based control of the generative AI models is becoming more and more popul
 # Methods for Controlling Generative AI Models
 In this release, two methods for controlling Generative AI Models are provided: 
 * Each **Generative Skill** is controlled through the prompt unique to it. Prompt is automatically added at each conversation turn, allowing the developer to limit model's behavior to the provided prompt.
-* Multiple **Generative Skills** can be used in the same **Generative AI Assistant**. DeepPavlov Dream Platform automatically calls the most relevant **Generative Skill* based on the similarity of the user's phrase to the given skill's **prompt**.
+* Multiple **Generative Skills** can be used in the same **Generative AI Assistant**. DeepPavlov Dream Platform automatically calls the most relevant **Generative Skill** based on the similarity of the user's phrase to the given skill's **prompt**.
 * If the user says something irrelevant to either of the known prompts, Generative AI Assistant will provide a fallback response using the Dummy Skill. 
 
 _In the future releases, these skills will be enhanced to incorporate structured representation of the episodic and working memory based on the dialog state and conversation history preserved within DeepPavlov Dream, as well as other means to enable tighter control of LLMs. In addition to that, these skills will incorporate support for calling APIs on behalf of the user. Stay tuned for updates._
