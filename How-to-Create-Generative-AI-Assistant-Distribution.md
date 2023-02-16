@@ -124,7 +124,7 @@ This distribution contains the following skills:
 
 ### DFF Dream Persona Prompted Skill
 The **DFF Dream Persona Prompted Skill** is a light-weight container sending requests to the **Generative AI Model Service** which hosts a  neural network to provide prompt-based response generation.
-Per design of the ** Generative Skills**, the **DFF Dream Persona Prompted Skill** accepts these environmental variables:
+Per design of the **Generative Skills**, the **DFF Dream Persona Prompted Skill** accepts these environmental variables:
   * `SERVICE_PORT` defines the port used by the service; it should be the same as in `dev.yml`;
   * `SERVICE_NAME` contains the name of the service used by the platform, e.g.: `dff_dream_persona_prompted_skill`;
   * `PROMPT_FILE`  contains a path to a JSON file containing dictionary with prompt;
