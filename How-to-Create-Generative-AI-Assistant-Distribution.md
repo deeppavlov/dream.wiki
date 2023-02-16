@@ -283,7 +283,7 @@ of DFF Dream Persona Prompted Skill container from `yml`-configs and `pipeline_c
 _Note: Please, take into account that naming skill utilizing `<prompt_name>` according to the instruction above is very important to provide Skill Selector automatically turn on the prompt-based skills which are returned as `N_SENTENCES_TO_RETURN` the most relevant prompts._
 
 ### How to run your custom Generative AI Assistant Distribution
-_Note: In this example, we use the `spacex_ga_assistant` name:
+_Note: In this example, we use the `spacex_ga_assistant` name:_
 ```
 docker-compose -f docker-compose.yml -f assistant_dists/spacex_ga_assistant/docker-compose.override.yml -f assistant_dists/spacex_ga_assistant/dev.yml -f assistant_dists/spacex_ga_assistant/proxy.yml up --build
 ```
