@@ -170,7 +170,9 @@ If you want to create a new Generative AI Assistant distribution (distribution c
 
 ## Create Your Generative AI Assistant Distribution
 _Note: In this How-To we will create a SpaceX Generative AI Assistant, with the name `spacex_ga_assistant`._
-1.  Use _dreamtools_ to create your own **Generative AI Assistant** distribution by using the template provided above, where _spacex_ga_assistant_ is the name of your new distribution, and _dream_persona_prompted_ is the template distribution's name: `dreamtools new dist spacex_ga_assistant -d dream_persona_prompted -s sentseg -s combined_classification -s convers-evaluation-no-scripts-selector -s badlisted-words -s spelling-preprocessing -s prompt-selector -s sentence-ranker -s transformers-lm-gptj -s dff-dream-persona-prompted-skill --compose-override --compose-dev --compose-proxy`
+1.  Use _dreamtools_ to create your own **Generative AI Assistant** distribution by using the template provided above, where _spacex_ga_assistant_ is the name of your new distribution, and _dream_persona_prompted_ is the template distribution's name: 
+   
+```dreamtools clone dist spacex_ga_assistant --template dream_persona_prompted –display-name “My SpaceX AI Assistant” –description “You could have placed an ad here”```
 
 ## Configure Your Custom Prompt(s)
 
