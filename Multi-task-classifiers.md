@@ -14,7 +14,7 @@ The model uses plain linear layers on top of the distilbert-base-cased backbone.
 n DREAM, new multitask “9 in 1” model was trained on the following datasets:
 Sentiment classification - on DynaBench (94k samples). Note: in previous multitask models SST was used(8k samples) what led to the overfit. Head is single-label.
 
-Factoid classification - on YAHOO dataset(3.6k samples) as before. Headl is single-label.
+Factoid classification - on YAHOO dataset(3.6k samples) as before. Head is single-label.
 
 Emotion classification - on go_emotion dataset(42k samples). Head is single-label, as using multilabel head yielded worse results.(So we used only singlelabel samples.) Note - in previous multitask models custom dataset was used, which also led to overfitting
 Midas classification - on Midas dataset(~9k samples). Head is singlelabel, only semantic classes were used as if in the DREAM now. Note - it is the first time we add this head to the multitask DREAM model!
