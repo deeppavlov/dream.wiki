@@ -52,7 +52,6 @@ In the setting of 25-12-2022, only midas classifier utilized history. Training t
 | GPU memory used, Mb                        |                                                                                 |            | 2418\*9=21762                                 | 2420                                                         | 2420                                                                             | 3499\*9=31491                            | 3501                                      |
 | Test inference time, sec ( for the tests)  |                                                                                 |            |                                               | 0.76                                                         | 0.55                                                                             |                                          | ~ 1.33                                    |
 
-Buy Me a Coffee at ko-fi.com
 
 For the sake of achieving the best trade-off between the memory use, inference time and test metrics, the model from Setting 3 (Multitask, distilbert base uncased, batch 640) was used. It is now merged to dev as PR-213.
 
