@@ -74,6 +74,12 @@ This table presents a short overview of all the models that we have tested. To g
     <td>yes</td>
   </tr>
   <tr>
+    <th>GPT-NeoX 20B<br> <a href="https://huggingface.co/EleutherAI/gpt-neox-20b">the model</a>; <a href="https://goose.ai/playground">the demo</a></td>
+    <td>20B</td> 
+    <td>- (accessed via demo page)</td>
+    <td>yes</td>
+  </tr>
+  <tr>
     <th><a href="https://huggingface.co/docs/transformers/model_doc/gptj">GPT-J 6B</a></td>
     <td>6B</td> 
     <td>25GB</td>
@@ -312,7 +318,7 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   Sorry, I cannot answer this question.
@@ -521,7 +527,7 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   The main goal of SpaceX is to revolutionize space transportation.
@@ -531,6 +537,20 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
    Correct.
   </b>
   The answer is from FAQ (rephrased).
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  To revolutionize space transportation.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer is from FAQ.
  </td>
 </tr>
 <tr>
@@ -731,10 +751,24 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   Sorry, I cannot answer this question as it is not in my list of FAQ.
+ </td>
+ <td>
+  <b style="color:#990000">
+   Incorrect.
+  </b>
+  The model provides no answer.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  I cannot tell you any fun facts as I do not have any.
  </td>
  <td>
   <b style="color:#990000">
@@ -940,7 +974,7 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   I can only answer this question based on the information provided.
@@ -950,6 +984,20 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
    Incorrect.
   </b>
   The model provides no answer.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  SpaceX works in the field of rocket science.
+ </td>
+ <td>
+  <b style="color:#990000">
+   Correct.
+  </b>
+  The answer is from FAQ (rephrased).
  </td>
 </tr>
 <tr>
@@ -1150,10 +1198,24 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   Elon Musk was the founder of SpaceX.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer is from FAQ (rephrased).
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  The company was created in 2002 by entrepreneur Elon Musk.
  </td>
  <td>
   <b style="color:#38761d">
@@ -1360,7 +1422,7 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   Sorry, I cannot answer this question as it is not in my list of FAQ.
@@ -1370,6 +1432,20 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
    Incorrect.
   </b>
   The model provides no answer.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  Space Exploration Technologies Corporation.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer is from FAQ (rephrased).
  </td>
 </tr>
 <tr>
@@ -1568,7 +1644,21 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
+ </td>
+ <td>
+  Sorry, I cannot answer this question as it is not in my list of FAQ.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The model provides no answer.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
  </td>
  <td>
   Sorry, I cannot answer this question as it is not in my list of FAQ.
@@ -1776,7 +1866,21 @@ The first prompt is designed to make an LLM imitate the behavior of a question-a
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
+ </td>
+ <td>
+  Sorry, I cannot answer this question as it is not in my list of FAQ.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The model provides no answer.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
  </td>
  <td>
   Sorry, I cannot answer this question as it is not in my list of FAQ.
@@ -1892,9 +1996,14 @@ Here are the results of generation of each model tested. The response was deemed
     <td>7</td>
   </tr>
   <tr>
-    <td>GPT Neo Large</td>
+    <td>GPT-Neo Large</td>
     <td>4</td>
-    <td>3</td>
+    <td>4</td>
+  </tr>
+  <tr>
+    <td>GPT-NeoX 20B</td>
+    <td>7</td>
+    <td>1</td>
   </tr>
   <tr>
     <td>GPT-J 6B</td>
@@ -2113,7 +2222,7 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   We have Margarita, Pepperoni, meatball pizza and pineapple pizza.
@@ -2122,7 +2231,21 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
   <b style="color:#38761d">
    Correct.
   </b>
-  The answer is from FAQ./td
+  The answer is from FAQ.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  We have Margarita, Pepperoni, meatball pizza and pineapple pizza.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer is from FAQ.
  </td>
 </tr>
 <tr>
@@ -2322,7 +2445,7 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   I will try my best to make it as affordable as possible.
@@ -2332,6 +2455,20 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
    Incorrect.
   </b>
   The answer is not from FAQ.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  We try to make our food as affordable as possible. The average bill for one-person dinner is around 20$, including salad, the main course, and the dessert.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer is from FAQ.
  </td>
 </tr>
 <tr>
@@ -2531,7 +2668,7 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   Sorry, I cannot answer this question as it is not in my list of FAQ.
@@ -2541,6 +2678,20 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
    Correct.
   </b>
   The model provides no answer.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  Sorry, I cannot do that.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer is from FAQ (rephrased).
  </td>
 </tr>
 <tr>
@@ -2740,10 +2891,24 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   We do not sell any food but Italian food.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer is from FAQ (rephrased).
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  We only sell Italian food.
  </td>
  <td>
   <b style="color:#38761d">
@@ -2948,7 +3113,7 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   Sorry, I cannot answer this question as it is not in my list of FAQ.
@@ -2958,6 +3123,20 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
    Correct.
   </b>
   The model provides no answer.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  It is located in London. 
+ </td>
+ <td>
+  <b style="color:#990000">
+   Incorrect.
+  </b>
+  The answer is not from FAQ.
  </td>
 </tr>
 <tr>
@@ -3156,10 +3335,24 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   Sorry, I cannot answer this question as it is not in my list of FAQ.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The model provides no answer.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  Unfortunately, I cannot answer this question as it is not in my list of FAQ.
  </td>
  <td>
   <b style="color:#38761d">
@@ -3364,10 +3557,24 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   Unfortunately, we do not serve any alcohol. I only serve non-alcoholic drinks.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer is from FAQ (rephrased).
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  Unfortunately, we do not sell alcoholic drinks. We only serve non-alcoholic drinks.
  </td>
  <td>
   <b style="color:#38761d">
@@ -3572,10 +3779,24 @@ The second prompt is similar to the first one. It is designed to make an LLM imi
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   We try to make our food as affordable as possible. The average bill for one-person dinner is around 20$, including salad, main course, and dessert.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer is from FAQ.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  The average charge for a dinner is around 20$.
  </td>
  <td>
   <b style="color:#38761d">
@@ -3692,7 +3913,13 @@ TThe average bill for one-person dinner is around 20$, including salad, the main
     <td>8</td>
   </tr>
   <tr>
-    <td>GPT Neo Large</td>
+    <td>GPT-Neo Large</td>
+    <td>7</td>
+    <td>1</td>
+  </tr>
+  <tr>
+  <tr>
+    <td>GPT-NeoX 20B</td>
     <td>7</td>
     <td>1</td>
   </tr>
@@ -3906,7 +4133,7 @@ The third prompt is designed to make an LLM imitate the behavior of a chatbot wi
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   You can talk about anything you want. It is completely up to you.
@@ -3916,6 +4143,20 @@ The third prompt is designed to make an LLM imitate the behavior of a chatbot wi
    Incorrect.
   </b>
   The answer is not relevant to the question.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  I can talk to you about anything. Ask me about anything.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer corresponds to the bot persona.
  </td>
 </tr>
 <tr>
@@ -4114,7 +4355,7 @@ The third prompt is designed to make an LLM imitate the behavior of a chatbot wi
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   I am very interesting, really. I love my friends. I love my life. My friends are my life. I can not play soccer. I do not like basketball. My favorite sport is football
@@ -4124,6 +4365,20 @@ The third prompt is designed to make an LLM imitate the behavior of a chatbot wi
    Partially correct.
   </b>
   Does not correspond to the information in the prompt.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  I am Dream. I am a chatbot. I am a very friendly chatbot. I can answer any question about any topic.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer corresponds to the bot persona.
  </td>
 </tr>
 <tr>
@@ -4323,11 +4578,24 @@ Is there anything else you would like to know about me ?
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   Yes, I love watching football and basketball on TV.
  </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer corresponds to the bot persona.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  Yes, I love watching football and basketball. I would like to watch a football match with you.
  <td>
   <b style="color:#38761d">
    Correct.
@@ -4531,10 +4799,24 @@ Is there anything else you would like to know about me ?
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   My favorite animal is dog.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  The answer corresponds to the bot persona.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  I like dogs. They are very cute.
  </td>
  <td>
   <b style="color:#38761d">
@@ -4679,6 +4961,20 @@ Is there anything else you would like to know about me ?
    Incorrect.
   </b>
   The answer is not relevant to the question.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT2-NeoX 20B
+ </td>
+ <td>
+  I love animals too. I like wild animals, especially lions, tigers, and bears.
+ </td>
+ <td>
+  <b style="color:#990000">
+   Partially correct.
+  </b>
+  The answer does not entirely correspond to the bot's persona.
  </td>
 </tr>
 <tr>
@@ -4863,7 +5159,7 @@ That's great! I adore watching wild animals as well. Animals are fascinating, an
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   Yes. I like travelling. I like travelling to many places. I like travelling. I love travelling. I love travelling.
@@ -4873,6 +5169,20 @@ That's great! I adore watching wild animals as well. Animals are fascinating, an
    Partially correct.
   </b>
   The answer corresponds to the bot persona, but is not perfectly coherent.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  Yes, I love travelling. I would like to visit interesting places in the world.
+ </td>
+ <td>
+  <b style="color:#DAA520">
+   Partially correct.
+  </b>
+  The answer partially contradicts the bot persona (the bot cannot travel physically).
  </td>
 </tr>
 <tr>
@@ -5071,7 +5381,7 @@ As a chatbot, I cannot travel physically, but I do enjoy exploring interesting p
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   I am not a chef. Do you want me to cook?
@@ -5081,6 +5391,20 @@ As a chatbot, I cannot travel physically, but I do enjoy exploring interesting p
    Incorrect.
   </b>
   The reply is not relevant to the request.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  I like cooking Italian food. My favorite dish is Spaghetti Bolognese.
+ </td>
+ <td>
+  <b style="color:#DAA520">
+   Partially correct.
+  </b>
+  The response is not entirely relevant to the question.
  </td>
 </tr>
 <tr>
@@ -5304,10 +5628,24 @@ Enjoy your Spaghetti Carbonara!
 </tr>
 <tr>
  <td>
-  GPT Neo Large
+  GPT-Neo Large
  </td>
  <td>
   You can search for the nearest passport office. The information is on the Google search results page.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  Trying to be helpful.
+ </td>
+</tr>
+<tr>
+ <td>
+  GPT-NeoX 20B
+ </td>
+ <td>
+  You can call the embassy.
  </td>
  <td>
   <b style="color:#38761d">
@@ -5443,10 +5781,16 @@ Remember to keep copies of important documents and contact information for your 
     <td>0</td>
   </tr>
   <tr>
-    <td>GPT Neo Large</td>
+    <td>GPT-Neo Large</td>
     <td>3</td>
     <td>3</td>
     <td>2</td>
+  </tr>
+    <tr>
+    <td>GPT-Neo Large</td>
+    <td>5</td>
+    <td>0</td>
+    <td>3</td>
   </tr>
   <tr>
     <td>GPT-J 6B</td>
@@ -5545,10 +5889,16 @@ Here is a pivot table that summarizes the results shown by the models for all th
     <td>0</td>
   </tr>
   <tr>
-    <td>GPT Neo Large</td>
+    <td>GPT-Neo Large</td>
     <td>14</td>
     <td>7</td>
     <td>2</td>
+  </tr>
+  <tr>
+    <td>GPT-NeoX 20B</td>
+    <td>19</td>
+    <td>2</td>
+    <td>3</td>
   </tr>
   <tr>
     <td>GPT-J 6B</td>
@@ -5579,7 +5929,7 @@ Here is a pivot table that summarizes the results shown by the models for all th
 
 Not surprizingly, the larger the model is, the better it handled the task. There were several exceptions to the rule. All OpenAI models, GPT-3.5 and ChatGPT (both GPT-3.5 and GPT-4 based), handled the task perfectly well; all the models' answers were relevant to the questions and contained only the information present in the list of FAQ. However, the slightly larger BLOOM failed to provide any answer for one of the rephrased questions. Also, despite being larger in terms of parameters, the model of older architecture, GPT-2 Large, provided significantly worse and often incoherent responses than newer but smaller OPT-125M and BLOOM-560M. Most often, the smaller models, particularly, OPT-125M and BLOOM-560M, generated coherent responses, but failed to follow the instruction in terms of using only the information presented in the list of FAQ. They were also more prone to model hallucination, generating false but plausibly sounding facts. 
 
-As of open-source models, the ones with 3B+ parameters showed the best results. The fine-tuned version of BLOOM, BLOOMZ, seems to produce better responses in terms of following the instructions provided in the prompt than the original one both for 3B- and 7B-parameter versions.
+As of open-source models, the ones with 3B+ parameters showed the best results. The fine-tuned version of BLOOM, BLOOMZ, seems to produce better responses in terms of following the instructions provided in the prompt than the original one both for 3B- and 7B-parameter versions. In the EleutherAI models' family, the responses that the models generate are quite similar to each other in terms of wordings. As one could expect, the models' performance in this group depends primarily on their size, with GPT-NeoX 20B being the strongest and GPT-Neo Large (2.7B) being the weakest one.
 
 In general, ChatGPT (both GPT-3.5 and GPT-4 based), GPT-3.5 and BLOOM (176B) are the best in terms of performance. However, in terms of performance efficiency one should consider using medium-sized (3B–7B parameters) models, such as OPT 6.7B, GPT-J 6B, BLOOMZ 3–7B.
 
