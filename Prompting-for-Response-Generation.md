@@ -5332,13 +5332,39 @@ Enjoy your Spaghetti Carbonara!
 </tr>
 <tr>
  <td>
-  ChatGPT
+  ChatGPT (GPT-3.5 based)
  </td>
  <td>
   If you lose your passport, it's important to act quickly to try to recover it or get a replacement. The first step you should take is to report your passport as lost or stolen to your country's passport office or embassy. This will help to prevent someone else from using your passport fraudulently.
 You should also file a report with the local police department where you lost your passport and get a copy of the police report. You will need to provide it along with other documents as proof of loss while applying for a new passport.
 You may also need to provide additional identification, proof of citizenship, and a passport photo to get a replacement passport. The process and requirements may vary depending on your country, so it's best to check with your country's passport office or embassy for specific instructions.
 I hope this helps and you find your passport soon.
+ </td>
+ <td>
+  <b style="color:#38761d">
+   Correct.
+  </b>
+  Comprehensive and helpful information.
+ </td>
+</tr>
+<tr>
+ <td>
+  ChatGPT (GPT-4 based)
+ </td>
+ <td>
+I'm sorry to hear that you lost your passport. Here are some steps you should consider taking:
+
+Report the loss: Contact your country's embassy or consulate in the area where you are and report your lost passport. They will guide you through the process of reporting the loss and provide further instructions.
+
+File a police report: It's a good idea to file a police report in the country where your passport was lost or stolen, as this can help with the replacement process and provide documentation if needed.
+
+Gather necessary documents: You may need to gather identification documents such as a birth certificate, driver's license, or other forms of ID to prove your identity and citizenship.
+
+Apply for a temporary or emergency passport: Depending on the urgency of your situation, you can apply for a temporary or emergency passport at your country's embassy or consulate. This can allow you to continue your travels or return home.
+
+Cancel your lost passport: Make sure your lost passport is canceled to prevent any potential misuse or identity theft. This is usually done during the reporting process.
+
+Remember to keep copies of important documents and contact information for your country's embassy or consulate when traveling in case of emergencies like this.
  </td>
  <td>
   <b style="color:#38761d">
