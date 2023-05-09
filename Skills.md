@@ -1,4 +1,5 @@
-# Overview
+# Skills
+
 Skills are a key part of the multiskill AI assistants. DeepPavlov Dream provides a set of built-in capabilities, referred to as skills. For example, in one of the distributions, Deepy, AI assistant's abilities include talking about Moonbase and having a chit-chat. In bigger distributions like Dream it also can answer factoid questions (using Factoid QA), provide weather forecasts, and can support a smarter chit-chat.
 
 DeepPavlov Dream lets you teach your AI assistant new skills. Customers can access these new abilities by asking your AI assistant questions or making requests. You can build skills that provide users with many different types of abilities.
@@ -77,19 +78,6 @@ DeepPavlov Dream lets you teach your AI assistant new skills. Customers can acce
 | DFF Travel Skill                   | 70 MB RAM                 | DFF-based skill to discuss travel                                                                                                                                                                                                                             |
 | DFF Weather Skill                  | 1.4 GB RAM                | **[New DFF version]** uses the OpenWeatherMap service to get the forecast for the user's location                                                                                                                                                             |
 | DFF Wiki Skill                     | 150 MB RAM                | used for making scenarios with the extraction of entities, slot filling, facts insertion, and acknowledgements                                                                                                                                                |
-
-## Prompted Skills
-
-| Name                       | Requirements              | Description                                                                                                                                                                                                  |
-|----------------------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| AI FAQ Skill               | 150 MB RAM                | **[New DFF version]** Everything you wanted to know about modern AI but was afraid to ask! This FAQ Assistant chats with you while explaining the simplest topics from today's technology world.             |
-| Fashion Stylist Skill      | 150 MB RAM                | **[New DFF version]** Stay protected in every season with da Costa Industries Clothes Assistant! Experience the ultimate comfort and protection, no matter the weather. Stay warm in winter a...             |
-| Dream Persona Skill        | 150 MB RAM                | **[New DFF version]** Prompt-based skill that utilizes given generative service to generate responses based on the given prompt                                                                              |
-| Marketing Skill            | 150 MB RAM                | **[New DFF version]** Connect with your audience like never before with Marketing AI Assistant! Reach new heights of success by tapping into the power of empathy. Say goodbye..                             |
-| Fairytale Skill            | 150 MB RAM                | **[New DFF version]** This assistant will tell you or your children a short but engaging fairytale. Choose the characters and the topic and leave the rest to AI imagination.                                |
-| Nutrition Skill            | 150 MB RAM                | **[New DFF version]** Discover the secret to healthy eating with our AI assistant! Find nutritious food options for you and your loved ones with ease. Say goodbye to mealtime stress and hello to delici... |
-| Life Coaching Skill        | 150 MB RAM                | **[New DFF version]** Unlock your full potential with Rhodes & Co's patented AI assistant! Reach peak performance at work and at home. Get into top form effortlessly and inspire others with.               |
-
 
 # Available Russian Skills and Services
 
@@ -205,14 +193,6 @@ if __name__ == "__main__":
 ```
 
 You will need to appropriately process the user's utterance coming either directly from the user, or after being processed by the Spell Checking annotator when available (as shown above). After that you will need to provide the confidence of your skill's response. Finally, you'll need to send both the respond and the confidence back to the DeepPavlov Agent.
-
-# Registering Own Skill 
-Registering a new skill is done by adding its configuration to the `docker-compose.yml` located in the root directory, and to `pipeline_conf.json` located in the `/agent` subdirectory of the repository. After adding new skill, it should be built and run using `docker-compose -f docker-compose.yml up --build _skill_name_`, followed by building and running agent by running command `docker-compose -f docker-compose.yml build agent` followed by `docker-compose -f docker-compose.yml up agent`.
-
-You must register a skill before you can test it with your own copy of Deepy.
-
-TODO: 
-* Nika to record her experiences here on how to properly add and then register your own custom Skill in Dream-based distribution.
 
 
 # Resources
