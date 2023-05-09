@@ -1,4 +1,5 @@
 # Что такое DeepPavlov Agent?
+
 DeepPavlov Agent - это бесплатный фреймворк с открытым исходным кодом для разработки масштабируемых и готовых к производству многонавыковых виртуальных помощников, сложных систем диалога и чат-ботов.
 
 # Документация
@@ -13,7 +14,7 @@ DeepPavlov Agent - это бесплатный фреймворк с откры�
 # Ссылки
 * [DeepPavlov Agent](https://www.deeppavlov.ai/agent) Agent @ DeepPavlov.ai
 
-# Почему мы используем агент DeepPavlov
+# Почему мы используем DeepPavlov Agent
 
 Текст взят из [статьи на Medium](https://medium.com/deeppavlov/difficulties-of-asynchronous-pipeline-or-why-we-use-dp-agent-89bd87c3188)
 
