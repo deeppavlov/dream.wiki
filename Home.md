@@ -34,8 +34,6 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 
 # Project Information
 * [What Is Dream?](https://github.com/deeppavlov/dream/wiki/What-Is-DeepPavlov-Dream%3F)
-* [Goals](Goals)
-* [Roadmap](Roadmap)
 * [Distributions](Distributions)  
 * [Publications](https://deeppavlov.ai/publications) - Publications @ DeepPavlov.ai
 
