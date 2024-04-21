@@ -7,7 +7,7 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 * FAQ - Frequently asked questions about DeepPavlov Dream (TBD)
 * [Reporting Bugs](https://github.com/deeppavlov/dream/issues)
 * [How to Create a Custom DFF Skill](Creating-a-Custom-DFF-Skill)
-* [How to Get Dialogues from the Database](How-to-Get-dialogues-from-the-Database)
+* [How to Get Dialogs from the Database](How-to-Get-dialogues-from-the-Database)
 * [Special Responses to Intents and FAQ](Special-Responses-to-Intents-and-FAQ)
 * [How to Use Separate Components](How-to-Use-Separate-Components)
 * [How to Create Generative AI Assistant Distribution](How-to-Create-Generative-AI-Assistant-Distribution)
@@ -17,7 +17,7 @@ Welcome to the DeepPavlov Dream wiki. This is the DeepPavlov Dream user manual a
 ## Development Version (Main Branch)
 ### Core Technologies
 * [Agent](Agent) orchestrates all components. It passes user input through the given pipeline.
-* [Dialogue State](Dialogue-State) is a dictionary with the full information about the dialogue, user and bot (bot persona corresponding to the conducted dialogues with the particular user) profiles.
+* [Dialog State](Dialogue-State) is a dictionary with the full information about the dialogue, user and bot (bot persona corresponding to the conducted dialogues with the particular user) profiles.
 * [Connectors](Connectors) is a mechanism that allows integrating custom components into the Agent's pipeline.
 
 ### Customizable Components
